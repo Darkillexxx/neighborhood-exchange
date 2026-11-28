@@ -40,7 +40,7 @@ public/items/         item photos used by the mock data
 src/
   main.jsx            app entry, router
   App.jsx             routes + bottom navigation
-  index.css           design tokens (colors, radius) and global styles
+  index.css           design tokens (colors, fonts, radius, spacing) and global styles
   data/items.js       mock items until we have a backend
   assets/icons/       SVG icons exported from Figma, drawn with <Icon>
   components/         reusable UI pieces (BottomNav, ItemCard, SearchBar, ...)
@@ -49,5 +49,8 @@ src/
 
 ## Branches
 
-- `main`: stable, only updated through pull requests
-- `dev`: day-to-day work
+- `main`: stable, only updated through pull requests from `dev`
+- `dev`: integration branch
+- `<issue-number>-<short-name>`: one branch per issue, merged into `dev` through a pull request
+
+The working rules for developers and AI assistants are in `CLAUDE.md`.
