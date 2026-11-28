@@ -11,7 +11,7 @@
   justify-content: center;
   align-items: center;
   background: var(--surface);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--divider);
 }
 
 /* 76px = a 48px tab plus the 28px gap between tabs in the design.
@@ -29,7 +29,7 @@
 }
 
 .bottom-nav__tab.is-active {
-  color: var(--green-900);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -38,9 +38,9 @@
   place-items: center;
 }
 
-/* Post: a white plus on a green pill, with a label that is always green */
+/* Post: a white plus on an ink pill, with a label that is always ink */
 .bottom-nav__tab--primary {
-  color: var(--green-900);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -48,6 +48,6 @@
   width: 48px;
   height: 46px;
   border-radius: var(--radius-pill);
-  background: var(--green-900);
-  color: #fff;
+  background: var(--ink);
+  color: var(--surface);
 }

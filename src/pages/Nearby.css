@@ -1,8 +1,8 @@
 /* Nearby fills the screen above the bottom navigation; only the map area grows */
 .nearby {
-  --map-street: #ffffff;
-  --map-block: #e2e8df;
-  --map-park: #dde9d5;
+  --map-street: var(--surface);
+  --map-block: var(--map-land);
+  --map-park: var(--green);
 
   display: flex;
   flex-direction: column;
@@ -82,21 +82,21 @@
 
 .map__circle {
   translate: -50% -50%;
-  border: 1.5px dashed rgba(40, 94, 70, 0.35);
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent);
   border-radius: 50%;
-  background: rgba(40, 94, 70, 0.12);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
   pointer-events: none;
   transition: width 0.2s ease-out, height 0.2s ease-out;
 }
 
-/* The user: green dot in a white ring in a light green ring */
+/* The user: blue dot in a white ring in a light blue ring */
 .map__me {
   width: 36px;
   height: 36px;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--green-900) 0 5px, #fff 5.5px 9px, #9ebd7f 9.5px);
-  box-shadow: 0 2px 6px rgba(32, 59, 49, 0.2);
+  background: radial-gradient(circle, var(--blue) 0 5px, var(--surface) 5.5px 9px, color-mix(in srgb, var(--blue) 30%, transparent) 9.5px);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 20%, transparent);
 }
 
 /* Price pins: the pin's middle sits on the item's spot */
@@ -112,9 +112,9 @@
   translate: -50% -50%;
   padding: 4px 16px 4px 4px;
   border-radius: var(--radius-pill);
-  background: var(--green-900);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(32, 59, 49, 0.25);
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 25%, transparent);
   white-space: nowrap;
 }
 
@@ -124,7 +124,7 @@
   flex: none;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--surface) 85%, transparent);
   overflow: hidden;
 }
 
@@ -150,7 +150,7 @@
   padding: 10px 16px;
   border-radius: var(--radius-pill);
   background: var(--surface);
-  box-shadow: 0 4px 14px rgba(32, 59, 49, 0.12);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 12%, transparent);
   font-size: 13px;
   text-align: center;
 }
@@ -167,6 +167,6 @@
   border: 0;
   border-radius: 50%;
   background: var(--surface);
-  color: var(--green-900);
-  box-shadow: 0 4px 12px rgba(32, 59, 49, 0.15);
+  color: var(--ink);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 15%, transparent);
 }

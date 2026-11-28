@@ -11,9 +11,9 @@
   align-items: center;
   gap: 12px;
   padding: 16px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
 }
 
 .profile__avatar {
@@ -23,8 +23,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--green-100);
-  color: var(--green-900);
+  background: var(--green);
+  color: var(--ink);
   font-size: 20px;
   font-weight: 700;
 }
@@ -96,16 +96,16 @@
   gap: 4px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background: var(--green-100);
-  color: var(--green-900);
+  background: var(--green);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
 }
 
 .profile__empty {
   padding: 20px 16px;
-  border: 1.5px dashed var(--border);
-  border-radius: var(--radius-lg);
+  border: 1.5px dashed var(--divider);
+  border-radius: var(--radius);
   text-align: center;
 }
 
@@ -135,14 +135,14 @@
 }
 
 .row {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
   overflow: hidden;
 }
 
 .row.is-confirming {
-  border-color: #e7c3bf;
+  border-color: color-mix(in srgb, var(--danger) 28%, var(--surface));
 }
 
 .row__top {
@@ -164,7 +164,7 @@
   width: 64px;
   height: 64px;
   flex: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   object-fit: cover;
   overflow: hidden;
 }
@@ -190,7 +190,7 @@
 }
 
 .row__price--free {
-  color: var(--green-900);
+  color: var(--ink);
 }
 
 .row__meta {
@@ -209,23 +209,23 @@
   height: 40px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
   border-radius: 50%;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
 }
 
 .row__btn--danger {
-  color: #b4382f;
+  color: var(--danger);
 }
 
 .row__btn--danger[aria-expanded='true'] {
-  border-color: #b4382f;
-  background: #fbeceb;
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
 }
 
 .row__btn--saved {
-  color: #c2453b;
+  color: var(--danger);
 }
 
 /* "Delete this item?" under the row */
@@ -234,8 +234,8 @@
   align-items: center;
   gap: 8px;
   padding: 10px 10px 10px 14px;
-  border-top: 1px solid #f1d9d6;
-  background: #fdf5f4;
+  border-top: 1px solid color-mix(in srgb, var(--danger) 20%, var(--surface));
+  background: color-mix(in srgb, var(--danger) 6%, var(--surface));
   font-size: 14px;
 }
 
@@ -253,14 +253,14 @@
 }
 
 .row__confirm-cancel {
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
   background: var(--surface);
 }
 
 .row__confirm-delete {
   border: 0;
-  background: #b4382f;
-  color: #fff;
+  background: var(--danger);
+  color: var(--surface);
 }
 
 /* Toast with an Undo button; sits above the bottom navigation */
@@ -269,7 +269,7 @@
   align-items: center;
   gap: 14px;
   bottom: calc(var(--nav-height) + var(--nav-inset) + 12px);
-  max-width: calc(100% - 32px);
+  max-width: calc(100% - 2 * var(--gutter));
   padding: 8px 8px 8px 16px;
 }
 
@@ -284,8 +284,8 @@
   padding: 6px 12px;
   border: 0;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background: color-mix(in srgb, var(--surface) 16%, transparent);
+  color: var(--surface);
   font-size: 13px;
   font-weight: 700;
 }

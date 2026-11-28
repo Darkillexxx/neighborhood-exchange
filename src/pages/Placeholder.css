@@ -11,7 +11,7 @@
   align-items: center;
   gap: 12px;
   padding: 48px 24px;
-  border: 1.5px dashed var(--border);
+  border: 1.5px dashed var(--divider);
   border-radius: var(--radius);
   text-align: center;
   color: var(--muted);
@@ -29,6 +29,6 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--green-100);
-  color: var(--green-900);
+  background: var(--green);
+  color: var(--ink);
 }
