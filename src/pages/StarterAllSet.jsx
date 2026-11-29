@@ -8,6 +8,7 @@ import { weekdayName } from '../data/calendar.js'
 import { loadChats } from '../data/chats.js'
 import { getAllItems } from '../data/postedItems.js'
 import { allSetSummary, countItems, packGroups, packLines, packStops } from '../data/starterPack.js'
+import { vanLinkLabel } from '../data/van.js'
 import './Starter.css'
 
 /** "All set for Saturday.": the pickups of the reserved pack, in the order of the day. */
@@ -63,6 +64,9 @@ export default function StarterAllSet() {
         {/* Nothing tracks what has been carried home yet, so the count starts and stays at 0 */}
         <div className="all-set__card">
           <span>Home ready: 0 of {count}</span>
+          <Link to="/starter-pack/van">
+            {vanLinkLabel(plan.van)} <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <PageFooter>

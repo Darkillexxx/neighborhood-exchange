@@ -12,6 +12,7 @@ import StarterEssentials from './pages/StarterEssentials.jsx'
 import StarterFinding from './pages/StarterFinding.jsx'
 import StarterPack from './pages/StarterPack.jsx'
 import StarterAllSet from './pages/StarterAllSet.jsx'
+import StarterVan from './pages/StarterVan.jsx'
 import Guide from './pages/Guide.jsx'
 import GuideRooms from './pages/GuideRooms.jsx'
 import GuideRoom from './pages/GuideRoom.jsx'
@@ -79,6 +80,7 @@ export default function App() {
         <Route path="/starter-pack/finding" element={<StarterFinding />} />
         <Route path="/starter-pack/pack" element={<StarterPack />} />
         <Route path="/starter-pack/all-set" element={<StarterAllSet />} />
+        <Route path="/starter-pack/van" element={<StarterVan />} />
         <Route path="/guide" element={<Guide />} />
         <Route path="/guide/rooms" element={<GuideRooms />} />
         <Route path="/guide/room/:id" element={<GuideRoom />} />

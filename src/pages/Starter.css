@@ -245,6 +245,80 @@
   font-size: 14px;
 }
 
+/* Book a van */
+
+.van__route {
+  padding: 8px 16px 16px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.van__stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.van__stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 50px;
+}
+
+.van__dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--stop-tint);
+}
+
+/* the line from one stop to the next */
+.van__stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+  left: 5.5px;
+  height: 32px;
+  border-left: 1px solid var(--divider);
+}
+
+.van__place {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.van__time,
+.van__summary,
+.van__note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.van__summary {
+  padding: 6px 0 0 26px;
+}
+
+/* here the radio leads the row, as on the design */
+.van .radio-row__radio {
+  order: -1;
+}
+
+.van .radio-row__trailing {
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
 /* All set */
 
 .all-set {
@@ -384,7 +458,12 @@
   font-size: 16px;
 }
 
+.all-set__card > span {
+  flex: none;
+}
+
 .all-set__card a {
+  text-align: right;
   display: inline-flex;
   align-items: center;
   gap: 6px;
