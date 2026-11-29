@@ -24,17 +24,17 @@
   padding: 8px;
   border: 0;
   background: none;
-  color: var(--green-900);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
 }
 
 .post__form {
-  padding: 4px 16px 8px;
+  padding: 4px var(--gutter) 8px;
 }
 
 .post__secondary {
-  color: var(--green-900);
+  color: var(--ink);
 }
 
 /* Form fields */
@@ -68,7 +68,7 @@
 .field__error {
   margin: 6px 0 0;
   font-size: 13px;
-  color: #b4382f;
+  color: var(--danger);
 }
 
 .field__hint {
@@ -86,11 +86,11 @@
   width: 100%;
   height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
   border-radius: var(--radius);
   background: var(--surface);
   font-size: 16px; /* 16px keeps iPhone from zooming in on focus */
-  color: var(--text);
+  color: var(--ink);
 }
 
 .input::placeholder,
@@ -103,13 +103,13 @@
 .select select:focus,
 .price:focus-within {
   outline: none;
-  border-color: var(--green-700);
+  border-color: var(--ink);
 }
 
 .input--error,
 .input--error:focus,
 .price.input--error {
-  border-color: #b4382f;
+  border-color: var(--danger);
 }
 
 .input--area {
@@ -145,8 +145,8 @@
   align-items: center;
   gap: 12px;
   overflow-x: auto;
-  margin: 0 -16px;
-  padding: 2px 16px 4px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 2px var(--gutter) 4px;
   scrollbar-width: none;
 }
 
@@ -180,7 +180,7 @@
   background: var(--surface);
   font-size: 10px;
   font-weight: 600;
-  color: var(--green-900);
+  color: var(--ink);
 }
 
 .photos__remove {
@@ -193,8 +193,8 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgba(32, 59, 49, 0.75);
-  color: #fff;
+  background: color-mix(in srgb, var(--ink) 75%, transparent);
+  color: var(--surface);
 }
 
 .photos__add {
@@ -203,9 +203,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1.5px dashed #c9d3c6;
+  border: 1.5px dashed var(--muted);
   background: transparent;
-  color: var(--green-900);
+  color: var(--ink);
   font-size: 10px;
   font-weight: 600;
 }
@@ -229,18 +229,18 @@
 
 .segmented button {
   height: 38px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
   border-radius: var(--radius-pill);
   background: var(--surface);
-  color: var(--green-900);
+  color: var(--ink);
   font-size: 15px;
   font-weight: 500;
 }
 
 .segmented button.is-active {
-  border-color: var(--green-900);
-  background: var(--green-900);
-  color: #fff;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
 }
 
 /* Price: label on the left, amount on the right */
@@ -250,7 +250,7 @@
   justify-content: space-between;
   height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
   border-radius: var(--radius);
   background: var(--surface);
   cursor: text;
@@ -292,7 +292,7 @@
   width: 100%;
   height: 48px;
   padding: 0 14px 0 16px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
   border-radius: var(--radius);
   background: var(--surface);
   font-size: 15px;
@@ -307,7 +307,7 @@
 /* Preview */
 .post-preview__hint {
   margin: 0 0 10px;
-  padding: 0 16px;
+  padding: 0 var(--gutter);
   font-size: 13px;
   color: var(--muted);
   text-align: center;

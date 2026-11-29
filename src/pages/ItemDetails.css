@@ -48,7 +48,7 @@
 
 /* Text content */
 .details__body {
-  padding: 18px 16px 8px;
+  padding: 18px var(--gutter) 8px;
 }
 
 .details__price {
@@ -88,8 +88,8 @@
 .details__tags li {
   padding: 9px 16px;
   border-radius: var(--radius-pill);
-  background: var(--green-100);
-  color: var(--green-900);
+  background: var(--green);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 500;
 }
@@ -104,7 +104,7 @@
   margin: 0;
   font-size: 14.5px;
   line-height: 1.55;
-  color: var(--body);
+  color: var(--muted);
 }
 
 /* Seller row */
@@ -114,7 +114,7 @@
   gap: 12px;
   margin-top: 16px;
   padding: 16px 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--divider);
 }
 
 .seller__avatar {
@@ -124,8 +124,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--green-100);
-  color: var(--green-900);
+  background: var(--green);
+  color: var(--ink);
   font-size: 15px;
   font-weight: 700;
 }
@@ -153,7 +153,7 @@
   gap: 2px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--green-900);
+  color: var(--ink);
 }
 
 /* Pickup card */
@@ -162,7 +162,7 @@
   gap: 12px;
   padding: 14px;
   border-radius: var(--radius);
-  background: var(--green-100);
+  background: var(--green);
 }
 
 .pickup__icon {
@@ -173,7 +173,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
 }
 
 .pickup p {
@@ -188,13 +188,13 @@
 
 .pickup__text {
   font-size: 12.5px;
-  color: var(--body);
+  color: var(--ink); /* muted on the green fill is below AA contrast */
 }
 
 .pickup__note {
   margin-top: 4px !important;
   font-size: 11.5px;
-  color: var(--muted);
+  color: var(--ink);
 }
 
 
@@ -203,11 +203,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 16px 12px;
+  margin: 0 var(--gutter) 12px;
   padding: 12px 14px;
   border-radius: var(--radius);
-  background: var(--green-100);
-  color: var(--green-900);
+  background: var(--green);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
@@ -226,14 +226,14 @@
   width: 100%;
   height: 50px;
   margin-top: 16px;
-  border: 1px solid #ecc9c5;
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, var(--surface));
   border-radius: var(--radius);
-  background: #fdf3f2;
-  color: #b4382f;
+  background: color-mix(in srgb, var(--danger) 6%, var(--surface));
+  color: var(--danger);
   font-size: 15px;
   font-weight: 600;
 }
 
 .details__delete:active {
-  background: #f9e3e1;
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
 }

@@ -17,7 +17,7 @@
   flex: none; /* on narrow phones the heading wraps, the link does not */
   font-size: 12px;
   font-weight: 600;
-  color: var(--green-900);
+  color: var(--ink);
 }
 
 .home__grid {
@@ -38,7 +38,7 @@
 }
 
 .home__empty-title {
-  color: var(--text);
+  color: var(--ink);
   font-weight: 600;
   margin-bottom: 4px !important;
 }

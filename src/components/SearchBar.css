@@ -5,13 +5,13 @@
   height: 48px;
   padding: 0 7px 0 14px; /* 7px + the 36px filter button puts its 22px icon 14px from the edge */
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
   margin-bottom: 16px;
 }
 
 .search-bar:focus-within {
-  border-color: var(--green-700);
+  border-color: var(--ink);
 }
 
 .search-bar > .icon {
@@ -38,7 +38,7 @@
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   background: none;
   flex: none;
 }

@@ -1,7 +1,7 @@
 .item-card {
   position: relative;
   background: var(--surface);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .item-card__price--free {
-  color: var(--green-900);
+  color: var(--ink);
 }
 
 .item-card__title {
@@ -64,7 +64,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
 }
 
 /* Invisible 45px tap area around the 29px button */
@@ -76,5 +76,5 @@
 
 /* The design has no "saved" state yet: for now the heart outline turns red */
 .item-card__save.is-saved {
-  color: #c2453b;
+  color: var(--danger);
 }

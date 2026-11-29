@@ -30,11 +30,11 @@ export default function ItemImage({ item, iconSize = 56, className = '' }) {
   return (
     <div
       className={className}
-      style={{ background: item.tint, display: 'grid', placeItems: 'center' }}
+      style={{ background: item.tint, color: 'var(--muted)', display: 'grid', placeItems: 'center' }}
       role="img"
       aria-label={item.title}
     >
-      <Icon size={iconSize} strokeWidth={1.25} color="rgba(29, 38, 33, 0.55)" />
+      <Icon size={iconSize} strokeWidth={1.25} />
     </div>
   )
 }
