@@ -50,7 +50,7 @@ export const ITEMS = [
     inStarterPacks: true,
     pairsWith: 'floor-lamp',
     tint: 'green',
-    illustration: 'furniture-armchair',
+    illustration: 'living-armchair',
   },
   {
     id: 'table-lamp',
@@ -88,7 +88,7 @@ export const ITEMS = [
     inStarterPacks: true,
     pairsWith: null,
     tint: 'blue',
-    illustration: 'free-box',
+    illustration: 'other-box',
   },
   {
     id: 'bed',
@@ -108,7 +108,7 @@ export const ITEMS = [
     inStarterPacks: true,
     pairsWith: 'bedside-lamp',
     tint: 'lilac',
-    illustration: 'furniture-bed',
+    illustration: 'bedding-bed',
   },
   {
     id: 'desk-and-chair',
@@ -128,7 +128,7 @@ export const ITEMS = [
     inStarterPacks: true,
     pairsWith: 'desk-lamp',
     tint: 'sky',
-    illustration: 'furniture-desk',
+    illustration: 'work-office-chair',
   },
   {
     id: 'cookware',
@@ -186,7 +186,7 @@ export const ITEMS = [
     inStarterPacks: true,
     pairsWith: 'two-seater-sofa',
     tint: 'green',
-    illustration: 'furniture-coffee-table',
+    illustration: 'living-coffee-table',
   },
   {
     id: 'washing-machine',
@@ -224,7 +224,7 @@ export const ITEMS = [
     inStarterPacks: true,
     pairsWith: 'desk-and-chair',
     tint: 'yellow',
-    illustration: 'home-desk-lamp',
+    illustration: 'work-desk-lamp',
   },
   {
     id: 'bookshelf',
@@ -243,7 +243,7 @@ export const ITEMS = [
     inStarterPacks: false,
     pairsWith: null,
     tint: 'sky',
-    illustration: 'furniture-bookshelf',
+    illustration: 'living-bookshelf',
   },
   {
     id: 'bedside-lamp',
@@ -262,7 +262,7 @@ export const ITEMS = [
     inStarterPacks: true,
     pairsWith: 'bed',
     tint: 'pink',
-    illustration: 'home-bedside-lamp',
+    illustration: 'home-lamp',
   },
   {
     id: 'mirror',
@@ -281,7 +281,7 @@ export const ITEMS = [
     inStarterPacks: false,
     pairsWith: null,
     tint: 'lilac',
-    illustration: 'home-mirror',
+    illustration: 'living-mirror',
   },
   {
     id: 'rug',
@@ -300,7 +300,7 @@ export const ITEMS = [
     inStarterPacks: false,
     pairsWith: null,
     tint: 'orange',
-    illustration: 'home-rug',
+    illustration: 'living-rug',
   },
   {
     id: 'floor-lamp',
@@ -320,7 +320,7 @@ export const ITEMS = [
     inStarterPacks: true,
     pairsWith: 'armchair',
     tint: 'lilac',
-    illustration: 'home-floor-lamp',
+    illustration: 'living-floor-lamp',
   },
   {
     id: 'desk-chair',
@@ -339,7 +339,7 @@ export const ITEMS = [
     inStarterPacks: false,
     pairsWith: null,
     tint: 'sky',
-    illustration: 'furniture-chair',
+    illustration: 'work-office-chair',
   },
 ]
 

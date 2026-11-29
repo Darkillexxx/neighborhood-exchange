@@ -117,6 +117,12 @@ describe('mock data', () => {
     expect(jonas.reduce((sum, item) => sum + item.price, 0)).toBe(93)
   })
 
+  test('every illustration is a file in src/assets/illustrations', () => {
+    const names = [...ITEMS, ...CATEGORIES].map((entry) => entry.illustration)
+    const missing = names.filter((name) => !existsSync(`src/assets/illustrations/${name}.png`))
+    expect(missing).toEqual([])
+  })
+
   test('every photo path points to a file in public/', () => {
     const paths = ITEMS.flatMap((item) => item.photos ?? []).filter((path) => path.startsWith('/'))
     expect(paths.filter((path) => !existsSync(`public${path}`))).toEqual([])
