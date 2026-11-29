@@ -1,0 +1,16 @@
+.chip-group {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: none;
+}
+
+.chip-group::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-group--wrap {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}

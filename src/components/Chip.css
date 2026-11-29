@@ -1,0 +1,32 @@
+.chip {
+  flex: none;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* grow the 36 px chip to a 44 px touch target */
+.chip::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.chip--white {
+  border-color: transparent;
+  background: var(--surface);
+}
+
+.chip--selected {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}

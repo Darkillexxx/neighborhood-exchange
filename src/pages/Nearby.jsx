@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { LocateFixed } from 'lucide-react'
 import TopBar from '../components/TopBar.jsx'
 import SearchBar from '../components/SearchBar.jsx'
-import CategoryChips from '../components/CategoryChips.jsx'
+import ChipGroup from '../components/ChipGroup.jsx'
 import RadiusControl from '../components/RadiusControl.jsx'
 import ItemImage from '../components/ItemImage.jsx'
 import { CATEGORIES, filterItems, formatPrice } from '../data/items.js'
@@ -51,7 +51,7 @@ export default function Nearby() {
       <div className="screen nearby__head">
         <TopBar />
         <SearchBar value={query} onChange={setQuery} />
-        <CategoryChips categories={CATEGORIES} active={category} onChange={setCategory} />
+        <ChipGroup label="Categories" options={CATEGORIES} value={category} onChange={setCategory} className="nearby__chips" />
       </div>
 
       <div className="nearby__map-area">

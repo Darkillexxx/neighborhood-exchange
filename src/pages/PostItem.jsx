@@ -26,7 +26,13 @@ import {
 } from '../data/postedItems.js'
 import { fileToPhoto } from '../data/photos.js'
 import { setFlash } from '../flash.js'
+import SegmentedControl from '../components/SegmentedControl.jsx'
 import './PostItem.css'
+
+const MODES = [
+  { id: 'sale', label: 'For sale' },
+  { id: 'free', label: 'Give away' },
+]
 
 // Fields in the order they appear, to focus the first one with an error
 const FIELD_ORDER = ['photos', 'title', 'price']
@@ -304,23 +310,14 @@ function PostForm({ editing }) {
         </div>
 
         {/* For sale / Give away */}
-        <div className="segmented" role="group" aria-label="Sell or give away">
-          <button
-            type="button"
-            className={draft.mode === 'sale' ? 'is-active' : ''}
-            aria-pressed={draft.mode === 'sale'}
-            onClick={() => update({ mode: 'sale' })}
-          >
-            For sale
-          </button>
-          <button
-            type="button"
-            className={draft.mode === 'free' ? 'is-active' : ''}
-            aria-pressed={draft.mode === 'free'}
-            onClick={() => update({ mode: 'free' })}
-          >
-            Give away
-          </button>
+        <div className="post__mode">
+          <SegmentedControl
+            name="post-mode"
+            label="Sell or give away"
+            options={MODES}
+            value={draft.mode}
+            onChange={(mode) => update({ mode })}
+          />
         </div>
 
         {/* Price */}

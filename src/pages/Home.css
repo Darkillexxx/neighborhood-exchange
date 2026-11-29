@@ -42,3 +42,9 @@
   font-weight: 600;
   margin-bottom: 4px !important;
 }
+
+/* the chip row scrolls edge to edge */
+.home__chips {
+  margin: 0 calc(-1 * var(--gutter)) 20px;
+  padding-inline: var(--gutter);
+}

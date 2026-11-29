@@ -25,6 +25,7 @@
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* labels, meta lines, counters */
 
   /* Type scale measured on the Home frame */
+  --text-screen-title: 40px; /* "Saved.", "Settings.": large title of sub-screens */
   --text-hero: 30px;
   --text-title: 22px;     /* row titles */
   --text-mono: 12px;
