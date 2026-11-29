@@ -1,0 +1,95 @@
+.seller {
+  gap: 16px;
+}
+
+/* dusk card, as on the You tab: gradient only, no roofline */
+.seller__sale {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 170px;
+  padding: 18px 18px 22px;
+  border-radius: var(--radius);
+  background: var(--dusk);
+  color: var(--surface);
+}
+
+.seller__caption,
+.seller__text,
+.seller__meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+.seller__caption {
+  text-transform: uppercase;
+}
+
+.seller__title {
+  margin: 6px 0 auto;
+  font-size: var(--text-hero);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--dusk-dark) 45%, transparent);
+}
+
+.seller__text {
+  margin-top: 12px;
+}
+
+.seller__who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seller__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.seller__name {
+  margin: 0 0 2px;
+  font-size: 17px;
+}
+
+.seller__meta {
+  color: var(--muted);
+}
+
+.seller__rating {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+
+.seller__dot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+
+.seller__dot--on {
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+
+.seller__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seller__failed {
+  margin: 0;
+  font-size: 14px;
+  color: var(--danger);
+}

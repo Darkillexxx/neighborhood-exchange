@@ -4,6 +4,7 @@
 
 import { ITEMS } from './items.js'
 import { formatPostedAgo, normalizeCondition } from './listing.js'
+import { loadReserved, withReservations } from './reservations.js'
 
 const ITEMS_KEY = 'nx-posted-items'
 const DRAFT_KEY = 'nx-post-draft'
@@ -54,9 +55,12 @@ export function loadPostedItems() {
   }))
 }
 
-/** The user's own items first (newest first), then everyone else's. */
+/**
+ * The user's own items first (newest first), then everyone else's, with the
+ * user's reservations applied.
+ */
 export function getAllItems() {
-  return [...loadPostedItems(), ...ITEMS]
+  return [...loadPostedItems(), ...withReservations(ITEMS, loadReserved())]
 }
 
 export function addPostedItem(item) {

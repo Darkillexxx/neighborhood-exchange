@@ -5,6 +5,12 @@ export function formatPrice(price) {
   return price === 0 ? 'Free' : `€${price}`
 }
 
+/** "Two-seater sofa.": the design ends a title with a period where it is the page title. */
+export function formatTitle(title) {
+  const text = title.trim()
+  return /[.!?]$/.test(text) ? text : `${text}.`
+}
+
 /** "450 m" below one kilometre (rounded to 10 m), "1.1 km" from there on. */
 export function formatDistance(meters) {
   if (meters < 1000) return `${Math.round(meters / 10) * 10} m`

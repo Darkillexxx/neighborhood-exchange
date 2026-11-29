@@ -5,6 +5,7 @@ import BottomNav from './components/BottomNav.jsx'
 import Home from './pages/Home.jsx'
 import Nearby from './pages/Nearby.jsx'
 import Search from './pages/Search.jsx'
+import Seller from './pages/Seller.jsx'
 import Sell from './pages/Sell.jsx'
 import You from './pages/You.jsx'
 import Saved from './pages/Saved.jsx'
@@ -44,21 +45,20 @@ export default function App() {
   }
   // Nearby is a full-screen map: the page itself must not scroll
   const isMap = pathname === '/nearby'
-  // The item page has an action bar fixed at the bottom
-  const hasActionBar = pathname.startsWith('/item/')
 
   // Start every screen at the top, like a native app
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
 
-  const classes = ['app', showNav && 'app--with-nav', isMap && 'app--map', hasActionBar && 'app--action']
+  const classes = ['app', showNav && 'app--with-nav', isMap && 'app--map']
 
   return (
     <div className={classes.filter(Boolean).join(' ')}>
       <Routes>
         <Route path="/" element={showWelcome ? <Welcome onStart={start} /> : <Home />} />
         <Route path="/item/:id" element={<ItemDetails />} />
+        <Route path="/seller/:id" element={<Seller />} />
         <Route path="/nearby" element={<Nearby />} />
         <Route path="/search" element={<Search />} />
         <Route path="/post" element={<Sell />} />

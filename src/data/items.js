@@ -22,6 +22,7 @@ export const ITEMS = [
     distance: 450,
     bearing: 20,
     status: 'reserved',
+    reservedBy: 'me', // the chat with Jonas says "Reserved for you"
     condition: 'Good',
     tags: ['Pickup only', 'Needs a van'],
     description: 'Grey fabric, 160 cm wide. Two small marks on the left arm, cushions washable. Has to go before I move out on 20 November.',
