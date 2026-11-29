@@ -1,0 +1,64 @@
+.radius__radar {
+  align-self: center;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+}
+
+.radius__area {
+  fill: color-mix(in srgb, var(--blue) 6%, transparent);
+  transition: r 0.2s;
+}
+
+.radius__ring {
+  fill: none;
+  stroke: var(--divider);
+  stroke-dasharray: 3 4;
+}
+
+.radius__ring-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--muted);
+}
+
+.radius__dot {
+  fill: var(--dot-tint);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.radius__dot--out {
+  opacity: 0.3;
+}
+
+.radius__me {
+  fill: var(--blue);
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+
+.radius__value {
+  text-align: center;
+}
+
+.radius__figure {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.radius__meta {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radius__area {
+    transition: none;
+  }
+}
