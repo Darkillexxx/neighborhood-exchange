@@ -1,0 +1,45 @@
+.check-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+}
+
+.check-toggle__circle {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+
+.check-toggle--hotspot .check-toggle__circle {
+  width: 28px;
+  height: 28px;
+}
+
+.check-toggle__circle circle {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.check-toggle__circle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.check-toggle--checked .check-toggle__circle circle {
+  fill: var(--ink);
+}
+
+.check-toggle--checked .check-toggle__circle path {
+  stroke: var(--surface);
+}

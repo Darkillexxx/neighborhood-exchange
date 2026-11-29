@@ -13,8 +13,10 @@
   flex: none;
 }
 
-.nearby__head .chips {
-  margin-bottom: 0;
+/* the chip row scrolls edge to edge */
+.nearby__chips {
+  margin: 0 calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
 }
 
 /* The radius pill sits half over the header and half over the map */

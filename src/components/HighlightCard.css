@@ -1,0 +1,32 @@
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.highlight-card--yellow {
+  background: var(--yellow);
+}
+
+.highlight-card--green {
+  background: var(--green);
+}
+
+.highlight-card__caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.highlight-card__figure {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}

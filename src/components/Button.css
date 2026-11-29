@@ -1,0 +1,56 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button--large {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+/* 40 px drawn, but the touch target is grown to 44 px with a transparent outline area */
+.button--small {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+  position: relative;
+}
+
+.button--small::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+}
+
+.button--primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.button--secondary {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.button--on-colour {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}

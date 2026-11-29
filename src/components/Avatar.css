@@ -1,0 +1,11 @@
+.avatar {
+  display: grid;
+  place-items: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  background: var(--avatar-tint);
+  color: var(--ink);
+  font-size: calc(var(--avatar-size) * 0.42);
+  font-weight: 500;
+}

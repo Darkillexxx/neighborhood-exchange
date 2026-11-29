@@ -1,0 +1,9 @@
+.screen-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-screen-title);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
