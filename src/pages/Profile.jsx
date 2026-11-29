@@ -3,7 +3,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Heart, MapPin, Pencil, Plus, Trash2 } from 'lucide-react'
 import ItemImage from '../components/ItemImage.jsx'
 import useSaved from '../useSaved.js'
-import { CURRENT_LOCATION, formatDistance, formatPrice } from '../data/items.js'
+import { formatDistance, formatPrice } from '../data/format.js'
+import { itemSeller } from '../data/items.js'
+import { CURRENT_LOCATION } from '../data/user.js'
 import { addPostedItem, getAllItems, loadPostedItems, removePostedItem } from '../data/postedItems.js'
 import './Profile.css'
 
@@ -160,7 +162,7 @@ export default function Profile() {
                       <span className="row__title">{item.title}</span>
                       <Price item={item} />
                       <span className="row__meta">
-                        {formatDistance(item.distanceKm)} · {item.area}
+                        {formatDistance(item.distance)} · {itemSeller(item)?.street}
                       </span>
                     </span>
                   </Link>

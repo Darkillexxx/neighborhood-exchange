@@ -23,7 +23,7 @@ export function formatRadius(meters) {
 
 /** True when the item is at most `radius` meters away. */
 export function isWithinRadius(item, radius) {
-  return item.distanceKm * 1000 <= radius
+  return item.distance <= radius
 }
 
 /**
@@ -32,7 +32,7 @@ export function isWithinRadius(item, radius) {
  * @returns {{ x: number, y: number }}
  */
 export function itemOffset(item) {
-  const meters = item.distanceKm * 1000
+  const meters = item.distance
   const angle = ((item.bearing ?? 0) * Math.PI) / 180
   // `|| 0` turns -0 (e.g. straight east) into a plain 0
   return {

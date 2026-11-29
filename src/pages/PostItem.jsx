@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Camera, ChevronDown, ChevronRight, MapPin, MapPinOff, X } from 'lucide-react'
 import { ItemDetailsContent } from './ItemDetails.jsx'
-import { CURRENT_LOCATION } from '../data/items.js'
+import { CURRENT_LOCATION } from '../data/user.js'
 import {
   CONDITIONS,
   DESCRIPTION_MAX,

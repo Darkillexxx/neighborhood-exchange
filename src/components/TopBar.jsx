@@ -1,7 +1,7 @@
 import Icon from './Icon.jsx'
 import pinIcon from '../assets/icons/pin.svg'
 import bellIcon from '../assets/icons/bell.svg'
-import { CURRENT_LOCATION } from '../data/items.js'
+import { CURRENT_LOCATION } from '../data/user.js'
 import './TopBar.css'
 
 export default function TopBar() {

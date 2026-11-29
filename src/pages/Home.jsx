@@ -5,7 +5,8 @@ import SearchBar from '../components/SearchBar.jsx'
 import ChipGroup from '../components/ChipGroup.jsx'
 import ItemCard from '../components/ItemCard.jsx'
 import useSaved from '../useSaved.js'
-import { CATEGORIES, filterItems } from '../data/items.js'
+import { filterItems } from '../data/items.js'
+import { QUICK_FILTERS } from '../data/categories.js'
 import { getAllItems } from '../data/postedItems.js'
 import './Home.css'
 
@@ -21,7 +22,7 @@ export default function Home() {
     <main className="screen home">
       <TopBar />
       <SearchBar value={query} onChange={setQuery} />
-      <ChipGroup label="Categories" options={CATEGORIES} value={category} onChange={setCategory} className="home__chips" />
+      <ChipGroup label="Categories" options={QUICK_FILTERS} value={category} onChange={setCategory} className="home__chips" />
 
       <div className="home__section-head">
         <h2>Fresh in your neighborhood</h2>

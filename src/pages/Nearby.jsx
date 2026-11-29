@@ -6,7 +6,9 @@ import SearchBar from '../components/SearchBar.jsx'
 import ChipGroup from '../components/ChipGroup.jsx'
 import RadiusControl from '../components/RadiusControl.jsx'
 import ItemImage from '../components/ItemImage.jsx'
-import { CATEGORIES, filterItems, formatPrice } from '../data/items.js'
+import { filterItems } from '../data/items.js'
+import { QUICK_FILTERS } from '../data/categories.js'
+import { formatPrice } from '../data/format.js'
 import { getAllItems } from '../data/postedItems.js'
 import { RADIUS_DEFAULT, formatRadius, isWithinRadius, itemOffset, pinLabel } from '../data/map.js'
 import './Nearby.css'
@@ -51,7 +53,7 @@ export default function Nearby() {
       <div className="screen nearby__head">
         <TopBar />
         <SearchBar value={query} onChange={setQuery} />
-        <ChipGroup label="Categories" options={CATEGORIES} value={category} onChange={setCategory} className="nearby__chips" />
+        <ChipGroup label="Categories" options={QUICK_FILTERS} value={category} onChange={setCategory} className="nearby__chips" />
       </div>
 
       <div className="nearby__map-area">

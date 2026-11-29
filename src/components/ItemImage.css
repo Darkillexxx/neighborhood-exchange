@@ -1,0 +1,15 @@
+.item-image {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--item-tint, var(--green));
+  color: var(--muted);
+}
+
+.item-image__illustration {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

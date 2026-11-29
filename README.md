@@ -36,13 +36,19 @@ npm run preview
 ## Project structure
 
 ```
-public/items/         item photos used by the mock data
+public/items/         photos of the previous mock items (unused since #7, see the PR)
 src/
   main.jsx            app entry, router
   App.jsx             routes + bottom navigation
   index.css           design tokens (colors, fonts, radius, spacing) and global styles
-  data/items.js       mock items until we have a backend
+  data/               mock data and pure logic, each with a vitest test:
+    items.js          listings, filtering and sorting
+    categories.js     the 12 categories, sub-filters and quick filters
+    sellers.js        neighbours who sell
+    user.js           the current user (Mia, Neukölln)
+    format.js         price, distance, walking time, condition
   assets/icons/       SVG icons exported from Figma, drawn with <Icon>
+  assets/illustrations/  item and category illustrations exported from Figma
   components/         reusable UI pieces (BottomNav, ItemCard, SearchBar, ...)
   pages/              one file per screen (Home, ItemDetails, ...)
 ```
