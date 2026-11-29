@@ -24,6 +24,7 @@ export default function ItemDetails() {
   const { isSaved, toggle } = useSaved()
   const [notice, setNotice] = useState('')
   const [confirming, setConfirming] = useState(false)
+  const [pairAdded, setPairAdded] = useState(false)
   // Read on every render, so a reservation shows up without leaving the page
   const items = getAllItems()
   const item = items.find((i) => i.id === id)
@@ -127,10 +128,10 @@ export default function ItemDetails() {
                 Pairs with {pair.title}, {formatPrice(pair.price)}
               </p>
             </div>
-            {/* No pack to add it to yet: "Add" keeps the paired item in Saved */}
-            <button type="button" className="details__add" onClick={() => toggle(pair.id)} aria-pressed={isSaved(pair.id)}>
-              {isSaved(pair.id) ? '✓ Added' : '+ Add'}
-              <span className="visually-hidden"> {pair.title} to saved items</span>
+            {/* "Add" has no target in the design yet: the choice only lives on this screen */}
+            <button type="button" className="details__add" onClick={() => setPairAdded(!pairAdded)} aria-pressed={pairAdded}>
+              {pairAdded ? '✓ Added' : '+ Add'}
+              <span className="visually-hidden"> {pair.title}</span>
             </button>
           </section>
         )}

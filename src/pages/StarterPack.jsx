@@ -91,7 +91,6 @@ export default function StarterPack() {
             {missing.map((line) => (
               <ListRow
                 key={line.need.id}
-                dimmed
                 title={line.need.label}
                 trailing={<span className="pack__price">{missingReason(line, settings.radius)}</span>}
               />

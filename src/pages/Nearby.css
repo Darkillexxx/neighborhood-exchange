@@ -29,7 +29,11 @@
   box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
+/* a link to Search: as tall as the pill and as wide as the space left of "List" */
 .nearby__where {
+  flex: 1;
+  min-width: 0;
+  line-height: 52px;
   font-size: 15px;
   overflow: hidden;
   text-overflow: ellipsis;
