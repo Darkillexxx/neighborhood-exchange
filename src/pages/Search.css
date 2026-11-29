@@ -1,0 +1,73 @@
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.search__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.search__field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+}
+
+.search__field:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* 16 px keeps iPhone Safari from zooming in on focus */
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  outline: none;
+}
+
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search__cancel {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: var(--tracking-mono);
+}
+
+.search__section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.search__recent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search__results {
+  margin: 0;
+  padding: 0;
+}

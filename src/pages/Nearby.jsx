@@ -47,9 +47,10 @@ export default function Nearby() {
     <main className={`nearby nearby--${view}`}>
       <div className="nearby__top">
         <div className="nearby__pill">
-          <span className="nearby__where">
+          <Link to="/search" className="nearby__where">
+            <span className="visually-hidden">Search in </span>
             {settings.neighbourhood} · within {formatRadius(settings.radius)}
-          </span>
+          </Link>
           <button type="button" className="nearby__switch" onClick={() => setView(view === 'map' ? 'list' : 'map')}>
             {view === 'map' ? 'List' : 'Map'}
           </button>

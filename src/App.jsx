@@ -4,6 +4,7 @@ import { MessageSquare } from 'lucide-react'
 import BottomNav from './components/BottomNav.jsx'
 import Home from './pages/Home.jsx'
 import Nearby from './pages/Nearby.jsx'
+import Search from './pages/Search.jsx'
 import Sell from './pages/Sell.jsx'
 import You from './pages/You.jsx'
 import Saved from './pages/Saved.jsx'
@@ -59,6 +60,7 @@ export default function App() {
         <Route path="/" element={showWelcome ? <Welcome onStart={start} /> : <Home />} />
         <Route path="/item/:id" element={<ItemDetails />} />
         <Route path="/nearby" element={<Nearby />} />
+        <Route path="/search" element={<Search />} />
         <Route path="/post" element={<Sell />} />
         <Route path="/edit/:id" element={<Sell />} />
         <Route

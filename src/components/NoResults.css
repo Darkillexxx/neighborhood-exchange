@@ -1,0 +1,12 @@
+.no-results .empty-state {
+  gap: 16px;
+}
+
+/* white card around the switch */
+.no-results__alert {
+  margin: 12px 0 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
