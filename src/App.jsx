@@ -3,6 +3,8 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { MessageSquare } from 'lucide-react'
 import BottomNav from './components/BottomNav.jsx'
 import Home from './pages/Home.jsx'
+import Categories from './pages/Categories.jsx'
+import Category from './pages/Category.jsx'
 import Nearby from './pages/Nearby.jsx'
 import Search from './pages/Search.jsx'
 import Seller from './pages/Seller.jsx'
@@ -29,15 +31,15 @@ const WELCOMED_KEY = 'nx-welcomed'
 
 // The only screens with the bottom navigation. Every other screen (item page,
 // flows, chat thread, settings, sub-pages of You) has none.
-// All categories and Category browse join this list with #9.
-const SCREENS_WITH_NAV = ['/', '/nearby', '/chats', '/you']
+const SCREENS_WITH_NAV = ['/', '/categories', '/nearby', '/chats', '/you']
 
 export default function App() {
   const { pathname } = useLocation()
   const [welcomed, setWelcomed] = useState(() => readJson(WELCOMED_KEY, false))
   // Only Home is gated: a shared link to an item still opens that item
   const showWelcome = pathname === '/' && !welcomed
-  const showNav = SCREENS_WITH_NAV.includes(pathname) && !showWelcome
+  // a category page (/category/furniture) keeps the navigation too
+  const showNav = (SCREENS_WITH_NAV.includes(pathname) || pathname.startsWith('/category/')) && !showWelcome
 
   const start = () => {
     writeJson(WELCOMED_KEY, true)
@@ -57,6 +59,8 @@ export default function App() {
     <div className={classes.filter(Boolean).join(' ')}>
       <Routes>
         <Route path="/" element={showWelcome ? <Welcome onStart={start} /> : <Home />} />
+        <Route path="/categories" element={<Categories />} />
+        <Route path="/category/:id" element={<Category />} />
         <Route path="/item/:id" element={<ItemDetails />} />
         <Route path="/seller/:id" element={<Seller />} />
         <Route path="/nearby" element={<Nearby />} />

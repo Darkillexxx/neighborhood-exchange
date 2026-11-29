@@ -35,6 +35,23 @@ export const QUICK_FILTERS = [
   { id: 'free', label: 'Free' },
 ]
 
+/** The four category rows on Home. */
+export const HOME_CATEGORY_IDS = ['furniture', 'appliances', 'kitchen', 'lighting']
+
+/** Listings near the user across all categories: the "1,077 near you" of All categories. */
+export function totalNearYou(categories = CATEGORIES) {
+  return categories.reduce((sum, category) => sum + category.nearYou, 0)
+}
+
+/**
+ * The chips on a category page: All, the category's sub-filters, Free.
+ * The Free category has none: everything in it is free already.
+ */
+export function categoryFilters(categoryId) {
+  if (categoryId === 'free') return []
+  return [{ id: 'all', label: 'All' }, ...(SUBCATEGORIES[categoryId] ?? []), { id: 'free', label: 'Free' }]
+}
+
 export function getCategory(id) {
   return CATEGORIES.find((category) => category.id === id)
 }

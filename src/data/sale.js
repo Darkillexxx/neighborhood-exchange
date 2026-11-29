@@ -1,6 +1,6 @@
 // The seller page: texts of the moving-out sale, "Take all" and "Follow".
 
-import { parseDay, shortDay } from './calendar.js'
+import { shortDay, weekdayName } from './calendar.js'
 import { formatPrice } from './format.js'
 import { canReserve } from './reservations.js'
 import { readJson, writeJson } from './storage.js'
@@ -27,11 +27,10 @@ export function saleTexts(seller) {
   if (!seller.moveOut) {
     return { caption: 'Neighbour', title: `${seller.name} sells from ${seller.street}.`, text: 'Pickup around the corner.' }
   }
-  const weekday = parseDay(seller.moveOut).toLocaleDateString('en-GB', { weekday: 'long' })
   return {
     caption: 'Moving-out sale',
     title: `${seller.name} moves out on ${shortDay(seller.moveOut)}.`,
-    text: `Everything must go by ${weekday}.`,
+    text: `Everything must go by ${weekdayName(seller.moveOut)}.`,
   }
 }
 

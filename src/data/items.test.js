@@ -32,6 +32,11 @@ describe('filterItems', () => {
     expect(filterItems(ALL, { category: 'free' })).toEqual([BOXES, KETTLE])
   })
 
+  test('"free" inside a category keeps only what costs nothing there', () => {
+    expect(filterItems(ALL, { category: 'kitchen', free: true })).toEqual([KETTLE])
+    expect(filterItems(ALL, { category: 'furniture', free: true })).toEqual([])
+  })
+
   test('ignores letter case and spaces around the search text', () => {
     expect(filterItems(ALL, { query: '  SOFA ', category: 'all' })).toEqual([SOFA])
   })

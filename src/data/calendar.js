@@ -56,8 +56,11 @@ export function shortDay(iso) {
   return parseDay(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 }
 
+/** "Saturday" */
+export function weekdayName(iso) {
+  return parseDay(iso).toLocaleDateString('en-GB', { weekday: 'long' })
+}
+
 export function longDay(iso) {
-  const date = parseDay(iso)
-  const weekday = date.toLocaleDateString('en-GB', { weekday: 'long' })
-  return `${weekday}, ${date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
+  return `${weekdayName(iso)}, ${parseDay(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
 }
