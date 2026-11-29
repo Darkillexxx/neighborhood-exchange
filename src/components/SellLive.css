@@ -1,0 +1,39 @@
+.sell-live__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.sell-live__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sell-live__title,
+.sell-live__price {
+  margin: 0;
+}
+
+.sell-live__title {
+  font-size: 17px;
+}
+
+.sell-live__price {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sell-live__edit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
