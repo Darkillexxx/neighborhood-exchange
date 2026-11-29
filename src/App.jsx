@@ -12,6 +12,10 @@ import StarterEssentials from './pages/StarterEssentials.jsx'
 import StarterFinding from './pages/StarterFinding.jsx'
 import StarterPack from './pages/StarterPack.jsx'
 import StarterAllSet from './pages/StarterAllSet.jsx'
+import Guide from './pages/Guide.jsx'
+import GuideRooms from './pages/GuideRooms.jsx'
+import GuideRoom from './pages/GuideRoom.jsx'
+import GuideSummary from './pages/GuideSummary.jsx'
 import Sell from './pages/Sell.jsx'
 import You from './pages/You.jsx'
 import Saved from './pages/Saved.jsx'
@@ -75,6 +79,10 @@ export default function App() {
         <Route path="/starter-pack/finding" element={<StarterFinding />} />
         <Route path="/starter-pack/pack" element={<StarterPack />} />
         <Route path="/starter-pack/all-set" element={<StarterAllSet />} />
+        <Route path="/guide" element={<Guide />} />
+        <Route path="/guide/rooms" element={<GuideRooms />} />
+        <Route path="/guide/room/:id" element={<GuideRoom />} />
+        <Route path="/guide/summary" element={<GuideSummary />} />
         <Route path="/post" element={<Sell />} />
         <Route path="/edit/:id" element={<Sell />} />
         <Route path="/chats" element={<Chats />} />

@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 import Disc from '../components/Disc.jsx'
 import PageFooter from '../components/PageFooter.jsx'
@@ -45,6 +45,11 @@ export default function StarterEssentials() {
           )
         })}
       </ul>
+
+      {/* No frame links to the guide: this mirrors its own "skip the tour" link */}
+      <Link to="/guide" className="starter__guide">
+        Or walk through your home room by room <span aria-hidden="true">→</span>
+      </Link>
 
       <PageFooter>
         <Button onClick={find} disabled={chosen.length === 0}>

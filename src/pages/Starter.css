@@ -95,6 +95,17 @@
   letter-spacing: var(--tracking-tight);
 }
 
+.starter__guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.starter__guide,
 .essential__price,
 .finding__text,
 .finding__needs,

@@ -4,6 +4,7 @@ import BrandHeader from '../components/BrandHeader.jsx'
 import useStarterPlan from '../useStarterPlan.js'
 import { estimateListings, formatRadius } from '../data/map.js'
 import { getAllItems } from '../data/postedItems.js'
+import { guideNeeds, loadGuide } from '../data/rooms.js'
 import { buildPack, essentialsByIds, storePack } from '../data/starterPack.js'
 import './Starter.css'
 
@@ -39,7 +40,8 @@ const ME = { x: 196, y: 200 }
 export default function StarterFinding() {
   const navigate = useNavigate()
   const [plan, update, settings] = useStarterPlan()
-  const [needs] = useState(() => essentialsByIds(plan.answers.essentials))
+  // What to look for: the ticked essentials, or what the room-by-room guide collected
+  const [needs] = useState(() => (plan.source === 'guide' ? guideNeeds(loadGuide()) : essentialsByIds(plan.answers.essentials)))
   const [asked, setAsked] = useState(0)
   const done = asked >= needs.length
 
@@ -59,7 +61,7 @@ export default function StarterFinding() {
     return () => clearTimeout(timer)
   })
 
-  if (needs.length === 0) return <Navigate to="/starter-pack/essentials" replace />
+  if (needs.length === 0) return <Navigate to={plan.source === 'guide' ? '/guide/summary' : '/starter-pack/essentials'} replace />
 
   return (
     <main className="screen finding">

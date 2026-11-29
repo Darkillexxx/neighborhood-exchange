@@ -1,0 +1,266 @@
+/* The room-by-room guide: intro, room picker, room and summary */
+
+.guide {
+  gap: 16px;
+}
+
+.guide__hint,
+.guide__count,
+.guide__skip,
+.guide-intro__bar,
+.room-card__meta,
+.room-thing__price,
+.room-picture__tip,
+.guide-total__caption,
+.guide-total__budget {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+.guide__hint {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+/* Intro: blue from edge to edge */
+
+.guide-intro {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) calc(24px + env(safe-area-inset-bottom, 0px));
+  background: var(--blue);
+  color: var(--surface);
+}
+
+.guide-intro__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+/* the halftone floor plan, coloured through a mask */
+.guide-intro__plan {
+  flex: 1;
+  min-height: 180px;
+  max-height: 300px;
+  margin: 40px 0 auto;
+  background: var(--surface);
+  mask: url('../assets/halftone-floorplan.svg') center / contain no-repeat;
+}
+
+.guide-intro__title {
+  max-width: 300px;
+  margin: 32px 0 0;
+  font-size: var(--text-screen-title);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.guide-intro__text {
+  margin: 20px 0 40px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* Room picker */
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.room-card__dot {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--room-tint);
+}
+
+.room-card__picture {
+  width: 100%;
+  aspect-ratio: 142 / 96;
+  object-fit: contain;
+}
+
+.room-card__name {
+  font-size: 16px;
+}
+
+.room-card__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.guide__skip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Room: the picture with its hotspots */
+
+.room-picture {
+  position: relative;
+  aspect-ratio: 345 / 250;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.room-picture img {
+  position: absolute;
+  inset: 8% 14%;
+  width: 72%;
+  height: 84%;
+  object-fit: contain;
+}
+
+/* a hotspot is centred on its point; the 44 px button is the touch target */
+.room-picture__spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+/* the tooltip sits above its hotspot and stays inside the picture */
+.room-picture__tip {
+  position: absolute;
+  left: clamp(100px, var(--tip-x), calc(100% - 100px));
+  transform: translate(-50%, -52px);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.guide__list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guide__count {
+  font-size: 11px;
+}
+
+.room-things {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room-thing {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  margin-left: -10px; /* the 44 px button draws a 24 px circle: line the circle up with the gutter */
+}
+
+.room-thing::after {
+  content: '';
+  position: absolute;
+  left: 46px;
+  right: 0;
+  bottom: 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+/* the whole row toggles, not only the circle */
+.room-thing .check-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.room-thing__name {
+  flex: 1;
+  font-size: 17px;
+}
+
+.room-thing__price {
+  color: var(--muted);
+}
+
+/* Summary */
+
+.guide__rooms {
+  margin: 0;
+  padding: 0;
+}
+
+.guide__thumb {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  background: var(--surface);
+  object-fit: contain;
+}
+
+.guide-total {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 18px 26px;
+  border-radius: var(--radius);
+  background: var(--yellow);
+}
+
+.guide-total__caption {
+  text-transform: uppercase;
+}
+
+.guide-total__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guide-total__figure {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.guide-total__bar {
+  height: 2px;
+  background: linear-gradient(var(--ink), var(--ink)) left / calc(var(--share) * 100%) 100% no-repeat, var(--divider);
+}

@@ -9,7 +9,7 @@ import { isoDay, shortDay } from './calendar.js'
 import { comingSaturday, ensureChat, latestProposal, loadChats, proposeTime, saveChats } from './chats.js'
 import { formatDistance, formatPrice } from './format.js'
 import { sortByDistance } from './items.js'
-import { isWithinRadius, itemOffset } from './map.js'
+import { formatRadius, isWithinRadius, itemOffset } from './map.js'
 import { reserve } from './reservations.js'
 import { getSeller } from './sellers.js'
 import { readJson, writeJson } from './storage.js'
@@ -102,7 +102,7 @@ export function packSummary({ found, wanted, underBudget }) {
 
 /** Why a need has no listing, for its row on the pack screen. */
 export function missingReason(line, radius) {
-  return line.reason === 'budget' ? 'Over budget' : `Nothing within ${formatDistance(radius)}`
+  return line.reason === 'budget' ? 'Over budget' : `Nothing within ${formatRadius(radius)}`
 }
 
 /**
