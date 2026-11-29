@@ -25,10 +25,11 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 8px;
   border-radius: var(--radius-pill);
   font-size: 15px;
   text-align: center;
+  white-space: nowrap; /* "Handed over" must fit in a third of the row */
 }
 
 .segmented__input:checked + .segmented__label {
