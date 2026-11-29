@@ -1,174 +1,261 @@
-/* Nearby fills the screen above the bottom navigation; only the map area grows */
+/* The whole screen is the map (or the list); the page itself does not scroll */
 .nearby {
-  --map-street: var(--surface);
-  --map-block: var(--map-land);
-  --map-park: var(--green);
-
+  position: relative;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - var(--nav-height) - var(--nav-inset));
+  overflow: hidden;
+  background: var(--map-land);
 }
 
-.nearby__head {
+.nearby__top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 0;
+}
+
+.nearby__pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 8px 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.nearby__where {
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nearby__switch {
   flex: none;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: var(--tracking-mono);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* the chip row scrolls edge to edge */
 .nearby__chips {
   margin: 0 calc(-1 * var(--gutter));
   padding-inline: var(--gutter);
 }
 
-/* The radius pill sits half over the header and half over the map */
-.nearby__map-area {
-  position: relative;
-  flex: 1;
-  min-height: 300px;
-  margin-top: 44px;
-}
-
-.nearby__radius {
-  position: absolute;
-  top: -26px;
-  left: 0;
-  right: 0;
-  z-index: 5;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.nearby__radius > * {
-  pointer-events: auto;
-}
-
+/* Map: the drawing is centred on the user, who sits a little above the middle */
 .map {
   position: absolute;
   inset: 0;
+  z-index: 1;
   overflow: hidden;
-  background: var(--map-street);
 }
 
-/* (0, 0) of every layer below is the user's position: the middle of the map */
-.map__world,
-.map__circle,
-.map__me,
-.map-pin {
+.map__drawing {
   position: absolute;
   left: 50%;
-  top: 50%;
-}
-
-.map__world {
-  width: 0;
-  height: 0;
-  transform-origin: 0 0;
-}
-
-.map__world svg {
-  position: absolute;
-  display: block;
-}
-
-.map__street-label {
-  position: absolute;
-  left: 50%;
-  top: 82%;
-  transform: translateX(-50%) rotate(-90deg);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.map__circle {
+  top: 42%;
   translate: -50% -50%;
-  border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
-  pointer-events: none;
-  transition: width 0.2s ease-out, height 0.2s ease-out;
 }
 
-/* The user: blue dot in a white ring in a light blue ring */
+.map__land {
+  fill: var(--map-land);
+}
+
+.map__water {
+  fill: none;
+  stroke: var(--sky);
+  stroke-width: 160;
+}
+
+.map__street {
+  fill: none;
+  stroke: var(--surface);
+  stroke-linecap: round;
+}
+
+.map__label {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.map__radius {
+  fill: color-mix(in srgb, var(--blue) 5%, transparent);
+  stroke: color-mix(in srgb, var(--blue) 30%, transparent);
+  stroke-width: 8;
+  stroke-dasharray: 30 24;
+}
+
 .map__me {
-  width: 36px;
-  height: 36px;
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 18px;
+  height: 18px;
   translate: -50% -50%;
+  border: 3px solid var(--surface);
   border-radius: 50%;
-  background: radial-gradient(circle, var(--blue) 0 5px, var(--surface) 5.5px 9px, color-mix(in srgb, var(--blue) 30%, transparent) 9.5px);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 20%, transparent);
+  background: var(--blue);
+  box-shadow: 0 0 0 14px color-mix(in srgb, var(--blue) 18%, transparent);
 }
 
-/* Price pins: the pin's middle sits on the item's spot */
+/* A pin: coloured dot with a price pill; the pin's point is the dot */
 .map-pin {
-  z-index: 2;
-  transition: opacity 0.2s;
-}
-
-.map-pin__body {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
-  translate: -50% -50%;
-  padding: 4px 16px 4px 4px;
+  gap: 4px;
+  min-height: 44px;
+  margin: -22px 0 0 -9px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.map-pin__dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--pin-tint);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.map-pin__label {
+  padding: 4px 9px;
   border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: var(--tracking-mono);
+  white-space: nowrap;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.map-pin--selected {
+  z-index: 2;
+}
+
+.map-pin--selected .map-pin__label {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: var(--ink);
   color: var(--surface);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 25%, transparent);
-  white-space: nowrap;
 }
 
-.map-pin__photo {
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--surface) 85%, transparent);
-  overflow: hidden;
-}
-
-.map-pin__price {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-/* Items outside the radius stay on the map, faded */
-.map-pin--far {
-  z-index: 1;
-  opacity: 0.45;
-}
-
-.map__empty {
-  position: absolute;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 96px);
-  margin: 0;
-  padding: 10px 16px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 12%, transparent);
-  font-size: 13px;
-  text-align: center;
-}
-
-.map__locate {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
+/* Bottom sheet over the map; in the list view it fills the screen and scrolls */
+.nearby__sheet {
+  position: relative;
   z-index: 3;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+  padding: 10px var(--gutter) calc(var(--nav-height) + var(--nav-inset) + 16px);
+  border-radius: 20px 20px 0 0;
+  background: var(--bg);
+  box-shadow: 0 -6px 24px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.nearby--list .nearby__sheet {
+  flex: 1;
+  margin-top: 16px;
+  overflow-y: auto;
+  box-shadow: none;
+  border-radius: 0;
+  background: var(--bg);
+  padding-top: 20px;
+}
+
+.nearby--list {
+  background: var(--bg);
+}
+
+.nearby__handle {
+  align-self: center;
+  width: 36px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+.nearby__sheet-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nearby__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.nearby__sort,
+.nearby__card-meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.nearby__empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.nearby__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
   background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.nearby__card-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nearby__card-title {
+  font-size: 17px;
+}
+
+.nearby__card-price {
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+.nearby__list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--divider);
 }
