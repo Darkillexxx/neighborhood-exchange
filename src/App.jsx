@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { MessageSquare } from 'lucide-react'
 import BottomNav from './components/BottomNav.jsx'
@@ -19,6 +19,11 @@ import SettingsRadius from './pages/SettingsRadius.jsx'
 import SettingsLanguage from './pages/SettingsLanguage.jsx'
 import ItemDetails from './pages/ItemDetails.jsx'
 import Placeholder from './pages/Placeholder.jsx'
+import Welcome from './pages/Welcome.jsx'
+import { readJson, writeJson } from './data/storage.js'
+
+// Set by "Get started": the Welcome screen is shown on the first visit only
+const WELCOMED_KEY = 'nx-welcomed'
 
 // The only screens with the bottom navigation. Every other screen (item page,
 // flows, chat thread, settings, sub-pages of You) has none.
@@ -27,7 +32,15 @@ const SCREENS_WITH_NAV = ['/', '/nearby', '/chats', '/you']
 
 export default function App() {
   const { pathname } = useLocation()
-  const showNav = SCREENS_WITH_NAV.includes(pathname)
+  const [welcomed, setWelcomed] = useState(() => readJson(WELCOMED_KEY, false))
+  // Only Home is gated: a shared link to an item still opens that item
+  const showWelcome = pathname === '/' && !welcomed
+  const showNav = SCREENS_WITH_NAV.includes(pathname) && !showWelcome
+
+  const start = () => {
+    writeJson(WELCOMED_KEY, true)
+    setWelcomed(true)
+  }
   // Nearby is a full-screen map: the page itself must not scroll
   const isMap = pathname === '/nearby'
   // The item page has an action bar fixed at the bottom
@@ -43,7 +56,7 @@ export default function App() {
   return (
     <div className={classes.filter(Boolean).join(' ')}>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={showWelcome ? <Welcome onStart={start} /> : <Home />} />
         <Route path="/item/:id" element={<ItemDetails />} />
         <Route path="/nearby" element={<Nearby />} />
         <Route path="/post" element={<Sell />} />
