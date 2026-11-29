@@ -119,7 +119,7 @@ describe('mock data', () => {
 
   test('every illustration is a file in src/assets/illustrations', () => {
     const names = [...ITEMS, ...CATEGORIES].map((entry) => entry.illustration)
-    const missing = names.filter((name) => !existsSync(`src/assets/illustrations/${name}.png`))
+    const missing = names.filter((name) => !existsSync(`src/assets/illustrations/${name}.webp`))
     expect(missing).toEqual([])
   })
 
