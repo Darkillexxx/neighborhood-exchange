@@ -1,0 +1,87 @@
+/* A dark screen: the poster is the only light thing on it */
+.story {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.story .screen-header,
+.story .screen-header__back,
+.story .screen-header__right {
+  color: var(--surface);
+}
+
+.story__poster {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 24px 22px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.story__poster p {
+  margin: 0;
+}
+
+.story__brand {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.story__place,
+.story__kept,
+.story__tagline {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+.story__place {
+  text-transform: uppercase;
+}
+
+.story__dots {
+  align-self: center;
+  width: 60%;
+  aspect-ratio: 1;
+}
+
+.story__lines {
+  display: flex;
+  flex-direction: column;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.story__poster .story__kept {
+  margin-top: 10px;
+}
+
+.story__poster .story__tagline {
+  margin-top: 18px;
+}
+
+.story__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 32px;
+}
+
+/* the outline button needs light lines on the dark screen */
+.story .story__save {
+  border-color: var(--surface);
+  color: var(--surface);
+}
+
+.story__status {
+  min-height: 1.2em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  text-align: center;
+}
