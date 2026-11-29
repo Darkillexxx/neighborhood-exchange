@@ -6,7 +6,7 @@
 // An item can also have `photos` (data URLs or paths in public/), which win
 // over the illustration; listings the user posts have them.
 //
-// status: 'available' | 'reserved' | 'gone'
+// status: 'available' | 'reserved' | 'gone'; `reservedBy: 'me'` when the user reserved it
 // condition: 'Like new' | 'Good' | 'Well used'
 
 import { getSeller } from './sellers.js'
@@ -177,7 +177,8 @@ export const ITEMS = [
     sellerId: 'theo',
     distance: 900,
     bearing: 100,
-    status: 'available',
+    status: 'reserved',
+    reservedBy: 'me',
     condition: 'Good',
     tags: [],
     description: 'Round glass top on metal legs.',

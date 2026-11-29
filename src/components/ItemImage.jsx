@@ -13,14 +13,8 @@ import {
   Tv,
   WashingMachine,
 } from 'lucide-react'
+import { illustrationUrl, photoUrl } from '../data/pictures.js'
 import './ItemImage.css'
-
-// Illustrations exported from Figma, looked up by file name (without ".webp")
-const ILLUSTRATIONS = import.meta.glob('../assets/illustrations/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
 
 // Shown while an item's illustration has not been exported yet
 const CATEGORY_ICONS = {
@@ -38,12 +32,6 @@ const CATEGORY_ICONS = {
   free: Gift,
 }
 
-// Photos in public/ are written as "/items/x.jpg". On GitHub Pages the app lives
-// under /neighborhood-exchange/, so add that prefix (BASE_URL) in front.
-function photoUrl(path) {
-  return path.startsWith('/') ? import.meta.env.BASE_URL + path.slice(1) : path
-}
-
 /**
  * The picture of an item: the seller's photo when there is one, otherwise the
  * item's illustration on its tint. `className` sets the size and shape.
@@ -54,7 +42,7 @@ export default function ItemImage({ item, iconSize = 56, className = '' }) {
     return <img className={className} src={photoUrl(photo)} alt={item.title} loading="lazy" />
   }
 
-  const illustration = ILLUSTRATIONS[`../assets/illustrations/${item.illustration}.webp`]
+  const illustration = illustrationUrl(item.illustration)
   const Icon = CATEGORY_ICONS[item.category] ?? PackageOpen
 
   return (

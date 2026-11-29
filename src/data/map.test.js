@@ -3,6 +3,7 @@ import {
   RADIUS_MAX,
   RADIUS_MIN,
   clampRadius,
+  estimateListings,
   formatRadius,
   isWithinRadius,
   itemOffset,
@@ -11,13 +12,13 @@ import {
 
 describe('clampRadius', () => {
   test('rounds to the nearest 100 m', () => {
-    expect(clampRadius(840)).toBe(800)
-    expect(clampRadius(850)).toBe(900)
+    expect(clampRadius(1840)).toBe(1800)
+    expect(clampRadius(1850)).toBe(1900)
   })
 
   test('stays inside the slider range', () => {
     expect(clampRadius(0)).toBe(RADIUS_MIN)
-    expect(clampRadius(5000)).toBe(RADIUS_MAX)
+    expect(clampRadius(9000)).toBe(RADIUS_MAX)
   })
 })
 
@@ -72,5 +73,16 @@ describe('pinLabel', () => {
 
   test('other items show the price in euros', () => {
     expect(pinLabel({ price: 45 })).toBe('€45')
+  })
+})
+
+describe('estimateListings', () => {
+  test('matches the design: 640 listings within 2 km', () => {
+    expect(estimateListings(2000)).toBe(640)
+  })
+
+  test('grows with the area and rounds to tens', () => {
+    expect(estimateListings(500)).toBe(40)
+    expect(estimateListings(5000)).toBe(4000)
   })
 })

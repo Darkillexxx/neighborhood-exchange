@@ -94,3 +94,32 @@ export function clearDraft() {
     // nothing to clear
   }
 }
+
+// My listings: the three tabs and the item status each one shows
+export const LISTING_TABS = [
+  { id: 'live', label: 'Live', status: 'available' },
+  { id: 'reserved', label: 'Reserved', status: 'reserved' },
+  { id: 'handed-over', label: 'Handed over', status: 'gone' },
+]
+
+/** How many listings each tab has: { live: 1, reserved: 0, 'handed-over': 0 } */
+export function countByTab(items) {
+  return Object.fromEntries(LISTING_TABS.map((tab) => [tab.id, items.filter((item) => item.status === tab.status).length]))
+}
+
+/**
+ * The listing after "Mark as handed over". `to` says who picked it up:
+ * { kind: 'chat' | 'kiez' | 'outside', name, tint? }.
+ */
+export function markHandedOver(item, to, now = new Date()) {
+  return { ...item, status: 'gone', handedOverTo: to, handedOverAt: now.toISOString().slice(0, 16) }
+}
+
+/**
+ * Views, saves and chats of a listing. There is no tracking yet, so these are
+ * mock numbers that stay the same for the same listing.
+ */
+export function listingStats(item) {
+  const seed = [...item.id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0)
+  return { views: 12 + (seed % 40), saves: seed % 5, chats: seed % 3 }
+}

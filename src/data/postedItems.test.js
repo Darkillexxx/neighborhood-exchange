@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { normalizeStoredItem } from './postedItems.js'
+import { countByTab, listingStats, markHandedOver, normalizeStoredItem } from './postedItems.js'
 
 // A listing exactly as the previous version stored it in localStorage
 const OLD = {
@@ -36,5 +36,23 @@ describe('normalizeStoredItem', () => {
     const copy = { ...OLD }
     normalizeStoredItem(OLD)
     expect(OLD).toEqual(copy)
+  })
+})
+
+describe('my listings', () => {
+  const live = { id: 'my-lamp', status: 'available', price: 8 }
+
+  test('counts listings per tab', () => {
+    expect(countByTab([live, { ...live, status: 'gone' }])).toEqual({ live: 1, reserved: 0, 'handed-over': 1 })
+  })
+
+  test('marking as handed over moves it to the Handed over tab and keeps who took it', () => {
+    const done = markHandedOver(live, { kind: 'outside', name: 'Not through kiez' }, new Date('2026-11-20T09:30:00Z'))
+    expect(done).toMatchObject({ status: 'gone', handedOverAt: '2026-11-20T09:30', handedOverTo: { kind: 'outside' } })
+    expect(live.status).toBe('available')
+  })
+
+  test('mock stats stay the same for the same listing', () => {
+    expect(listingStats(live)).toEqual(listingStats({ ...live }))
   })
 })

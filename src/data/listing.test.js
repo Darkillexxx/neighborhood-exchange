@@ -7,7 +7,11 @@ import {
   draftFromItem,
   emptyDraft,
   formatPostedAgo,
+  priceHint,
+  stepPrice,
   validateListing,
+  validatePrice,
+  validateWhat,
 } from './listing.js'
 
 const filled = (changes = {}) => ({
@@ -42,6 +46,59 @@ describe('validateListing', () => {
   test('refuses more photos than allowed', () => {
     const photos = Array.from({ length: MAX_PHOTOS + 1 }, (_, i) => `photo-${i}`)
     expect(validateListing(filled({ photos }))).toHaveProperty('photos')
+  })
+})
+
+describe('the two steps', () => {
+  const now = new Date(2026, 10, 15, 10)
+
+  test('step 1 checks only the title and photos', () => {
+    expect(validateWhat(filled({ price: '' }))).toEqual({})
+    expect(validateWhat(filled({ title: 'ab' }))).toHaveProperty('title')
+  })
+
+  test('step 2 needs a pickup area', () => {
+    expect(validatePrice(filled({ pickupArea: '  ' }), now)).toHaveProperty('pickupArea')
+  })
+
+  test('step 2 refuses a last day in the past, accepts today', () => {
+    expect(validatePrice(filled({ availableUntil: '2026-11-14' }), now)).toHaveProperty('availableUntil')
+    expect(validatePrice(filled({ availableUntil: '2026-11-15' }), now)).toEqual({})
+  })
+
+  test('a new form is available for a week and offered in Starter Packs', () => {
+    expect(emptyDraft(now)).toMatchObject({ availableUntil: '2026-11-22', inStarterPacks: true })
+  })
+})
+
+describe('stepPrice', () => {
+  test('counts up and down by the step', () => {
+    expect(stepPrice('8', 1)).toBe('9')
+    expect(stepPrice('8', -1)).toBe('7')
+  })
+
+  test('never goes below €1 and starts at €1 from an empty field', () => {
+    expect(stepPrice('1', -1)).toBe('1')
+    expect(stepPrice('', 1)).toBe('1')
+  })
+})
+
+describe('priceHint', () => {
+  const items = [
+    { category: 'lighting', price: 6 },
+    { category: 'lighting', price: 12 },
+    { category: 'lighting', price: 0 },
+    { category: 'lighting', price: 99, mine: true },
+    { category: 'kitchen', price: 8 },
+  ]
+
+  test('gives the range of other people\'s items in the category', () => {
+    expect(priceHint(items, 'lighting')).toBe('Similar lamps nearby go for €6 to €12.')
+    expect(priceHint(items, 'kitchen')).toBe('Similar kitchen things nearby go for about €8.')
+  })
+
+  test('is null when there is nothing to compare with', () => {
+    expect(priceHint(items, 'appliances')).toBeNull()
   })
 })
 
