@@ -48,7 +48,8 @@ src/
     user.js           the current user (Mia, Neukölln)
     format.js         price, distance, walking time, condition
   assets/icons/       SVG icons exported from Figma, drawn with <Icon>
-  assets/illustrations/  item and category illustrations exported from Figma
+  assets/illustrations/  item, category and room illustrations exported from Figma (WebP)
+  assets/*.svg        Berlin roofline and the halftone floor plan, coloured with CSS `color`
   components/         reusable UI pieces (BottomNav, ItemCard, SearchBar, ...)
   pages/              one file per screen (Home, ItemDetails, ...)
 ```

@@ -15,8 +15,8 @@ import {
 } from 'lucide-react'
 import './ItemImage.css'
 
-// Illustrations exported from Figma, looked up by file name (without ".png")
-const ILLUSTRATIONS = import.meta.glob('../assets/illustrations/*.png', {
+// Illustrations exported from Figma, looked up by file name (without ".webp")
+const ILLUSTRATIONS = import.meta.glob('../assets/illustrations/*.webp', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -54,7 +54,7 @@ export default function ItemImage({ item, iconSize = 56, className = '' }) {
     return <img className={className} src={photoUrl(photo)} alt={item.title} loading="lazy" />
   }
 
-  const illustration = ILLUSTRATIONS[`../assets/illustrations/${item.illustration}.png`]
+  const illustration = ILLUSTRATIONS[`../assets/illustrations/${item.illustration}.webp`]
   const Icon = CATEGORY_ICONS[item.category] ?? PackageOpen
 
   return (
