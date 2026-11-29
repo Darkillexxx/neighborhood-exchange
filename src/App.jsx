@@ -4,8 +4,19 @@ import { MessageSquare } from 'lucide-react'
 import BottomNav from './components/BottomNav.jsx'
 import Home from './pages/Home.jsx'
 import Nearby from './pages/Nearby.jsx'
-import PostItem from './pages/PostItem.jsx'
-import Profile from './pages/Profile.jsx'
+import Sell from './pages/Sell.jsx'
+import You from './pages/You.jsx'
+import Saved from './pages/Saved.jsx'
+import MyListings from './pages/MyListings.jsx'
+import Handovers from './pages/Handovers.jsx'
+import ShareStory from './pages/ShareStory.jsx'
+import Notifications from './pages/Notifications.jsx'
+import Settings from './pages/Settings.jsx'
+import SettingsName from './pages/SettingsName.jsx'
+import SettingsNeighbourhood from './pages/SettingsNeighbourhood.jsx'
+import SettingsMoveIn from './pages/SettingsMoveIn.jsx'
+import SettingsRadius from './pages/SettingsRadius.jsx'
+import SettingsLanguage from './pages/SettingsLanguage.jsx'
 import ItemDetails from './pages/ItemDetails.jsx'
 import Placeholder from './pages/Placeholder.jsx'
 
@@ -19,26 +30,41 @@ export default function App() {
   const showNav = SCREENS_WITH_NAV.includes(pathname)
   // Nearby is a full-screen map: the page itself must not scroll
   const isMap = pathname === '/nearby'
+  // The item page has an action bar fixed at the bottom
+  const hasActionBar = pathname.startsWith('/item/')
 
   // Start every screen at the top, like a native app
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
 
+  const classes = ['app', showNav && 'app--with-nav', isMap && 'app--map', hasActionBar && 'app--action']
+
   return (
-    <div className={['app', showNav && 'app--with-nav', isMap && 'app--map'].filter(Boolean).join(' ')}>
+    <div className={classes.filter(Boolean).join(' ')}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/item/:id" element={<ItemDetails />} />
         <Route path="/nearby" element={<Nearby />} />
-        <Route path="/post" element={<PostItem />} />
-        <Route path="/edit/:id" element={<PostItem />} />
+        <Route path="/post" element={<Sell />} />
+        <Route path="/edit/:id" element={<Sell />} />
         <Route
           path="/chats"
           element={<Placeholder icon={MessageSquare} title="Chats" text="Chats with buyers and sellers will appear here." />}
         />
         <Route path="/inbox" element={<Navigate to="/chats" replace />} />
-        <Route path="/you" element={<Profile />} />
+        <Route path="/you" element={<You />} />
+        <Route path="/you/saved" element={<Saved />} />
+        <Route path="/you/listings" element={<MyListings />} />
+        <Route path="/you/handovers" element={<Handovers />} />
+        <Route path="/you/handovers/story" element={<ShareStory />} />
+        <Route path="/you/notifications" element={<Notifications />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/settings/name" element={<SettingsName />} />
+        <Route path="/settings/neighbourhood" element={<SettingsNeighbourhood />} />
+        <Route path="/settings/move-in" element={<SettingsMoveIn />} />
+        <Route path="/settings/radius" element={<SettingsRadius />} />
+        <Route path="/settings/language" element={<SettingsLanguage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {showNav && <BottomNav />}
