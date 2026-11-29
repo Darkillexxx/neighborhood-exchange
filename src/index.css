@@ -89,7 +89,10 @@ a {
   min-height: 100dvh;
   margin: 0 auto;
   background: var(--bg);
-  /* room for the action bar at the bottom of the item page */
+}
+
+/* room for the action bar at the bottom of the item page (class set in App.jsx) */
+.app--action {
   padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -113,6 +116,23 @@ a {
 
 .screen {
   padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 0;
+}
+
+/* A sub-screen of You, Settings or Sell: header, title, content, and a footer
+   button that sits at the bottom of the phone (PageFooter) */
+.sub-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+}
+
+/* mono line under a screen title ("We tell you when a price drops.") */
+.sub-screen__lead {
+  margin: -8px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 /* Read by screen readers, not shown */
