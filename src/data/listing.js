@@ -1,17 +1,28 @@
 // Rules for the "Post an item" form, kept apart from the screen so they can be tested.
 
+import { CURRENT_USER } from './user.js'
+
 export const MAX_PHOTOS = 8
 export const TITLE_MAX = 60
 export const DESCRIPTION_MAX = 500
 export const PRICE_MAX = 10000
 
+// `tint` is a colour token name and `illustration` the fallback picture when there is no photo
 export const POST_CATEGORIES = [
-  { id: 'furniture', label: 'Furniture', icon: 'Sofa', tint: '#dfe7dc' },
-  { id: 'appliances', label: 'Appliances', icon: 'WashingMachine', tint: '#e1e6e8' },
-  { id: 'other', label: 'Other', icon: 'PackageOpen', tint: '#ece3d6' },
+  { id: 'furniture', label: 'Furniture', illustration: 'furniture-sofa', tint: 'yellow' },
+  { id: 'appliances', label: 'Appliances', illustration: 'appliance-washer', tint: 'sky' },
+  { id: 'other', label: 'Other', illustration: 'free-box', tint: 'orange' },
 ]
 
-export const CONDITIONS = ['Like new', 'Good condition', 'Used']
+export const CONDITIONS = ['Like new', 'Good', 'Well used']
+
+// Names the previous version stored ("Good condition", "Used") mapped to today's
+const LEGACY_CONDITIONS = { 'Good condition': 'Good', Used: 'Well used' }
+
+/** Today's name for a condition, also for drafts and listings saved by the previous version. */
+export function normalizeCondition(condition) {
+  return LEGACY_CONDITIONS[condition] ?? (CONDITIONS.includes(condition) ? condition : 'Good')
+}
 
 /** A new, empty form. `mode` is "sale" or "free" (Give away). */
 export function emptyDraft() {
@@ -19,7 +30,7 @@ export function emptyDraft() {
     photos: [],
     title: '',
     category: 'furniture',
-    condition: 'Good condition',
+    condition: 'Good',
     mode: 'sale',
     price: '',
     description: '',
@@ -81,20 +92,21 @@ export function createListing(draft, { now = new Date(), id } = {}) {
   return {
     id: id ?? `my-${slugify(title) || 'item'}-${now.getTime()}`,
     mine: true,
-    area: 'Schöneberg',
+    area: CURRENT_USER.neighbourhood,
     title,
     price: draft.mode === 'free' ? 0 : Number(draft.price),
     category: category.id,
-    distanceKm: 0,
+    distance: 0,
     bearing: 0,
+    status: 'available',
+    tags: [],
     postedAgo: 'Just listed',
     postedAt: now.toISOString(),
-    condition: draft.condition,
+    condition: normalizeCondition(draft.condition),
     description: draft.description.trim(),
     seller: { name: 'You', since: now.getFullYear() },
-    image: draft.photos[0],
     photos: draft.photos,
-    icon: category.icon,
+    illustration: category.illustration,
     tint: category.tint,
   }
 }
@@ -105,7 +117,7 @@ export function draftFromItem(item) {
     photos: item.photos ?? (item.image ? [item.image] : []),
     title: item.title,
     category: item.category,
-    condition: item.condition,
+    condition: normalizeCondition(item.condition),
     mode: item.price === 0 ? 'free' : 'sale',
     price: item.price === 0 ? '' : String(item.price),
     description: item.description ?? '',

@@ -66,7 +66,7 @@ describe('createListing', () => {
       title: 'Linen sofa',
       price: 85,
       category: 'furniture',
-      distanceKm: 0,
+      distance: 0,
       postedAgo: 'Just listed',
       seller: { name: 'You', since: 2026 },
     })
@@ -82,14 +82,14 @@ describe('createListing', () => {
 
   test('the first photo becomes the cover', () => {
     const item = createListing(filled({ photos: ['cover', 'second'] }), { now })
-    expect(item.image).toBe('cover')
+    expect(item.photos[0]).toBe('cover')
     expect(item.photos).toEqual(['cover', 'second'])
   })
 
   test('without photos the item gets the placeholder of its category', () => {
     const item = createListing(filled({ category: 'appliances' }), { now })
-    expect(item.image).toBeUndefined()
-    expect(item.icon).toBe('WashingMachine')
+    expect(item.photos).toEqual([])
+    expect(item.illustration).toBe('appliance-washer')
   })
 })
 

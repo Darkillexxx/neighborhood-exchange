@@ -3,7 +3,7 @@
 // storage can be full or switched off, and the app should keep working.
 
 import { ITEMS } from './items.js'
-import { formatPostedAgo } from './listing.js'
+import { formatPostedAgo, normalizeCondition } from './listing.js'
 
 const ITEMS_KEY = 'nx-posted-items'
 const DRAFT_KEY = 'nx-post-draft'
@@ -26,9 +26,32 @@ function write(key, value) {
   }
 }
 
+const TINTS = ['yellow', 'blue', 'sky', 'pink', 'green', 'lilac', 'orange']
+
+/**
+ * Brings a listing saved by an earlier version of the app into today's shape:
+ * distance in metres instead of `distanceKm`, a colour token instead of a hex tint,
+ * a `photos` list instead of a single `image`, and today's condition names.
+ */
+export function normalizeStoredItem(item) {
+  return {
+    ...item,
+    distance: item.distance ?? Math.round((item.distanceKm ?? 0) * 1000),
+    tint: TINTS.includes(item.tint) ? item.tint : 'green',
+    photos: item.photos ?? (item.image ? [item.image] : []),
+    status: item.status ?? 'available',
+    tags: item.tags ?? [],
+    condition: normalizeCondition(item.condition),
+  }
+}
+
 /** The user's items, newest first, with an up-to-date "3 hours ago". */
 export function loadPostedItems() {
-  return read(ITEMS_KEY, []).map((item) => ({ ...item, postedAgo: formatPostedAgo(item.postedAt) }))
+  const stored = read(ITEMS_KEY, [])
+  return (Array.isArray(stored) ? stored : []).map((item) => ({
+    ...normalizeStoredItem(item),
+    postedAgo: formatPostedAgo(item.postedAt),
+  }))
 }
 
 /** The user's own items first (newest first), then everyone else's. */
@@ -56,7 +79,8 @@ export function removePostedItem(id) {
 }
 
 export function loadDraft() {
-  return read(DRAFT_KEY, null)
+  const draft = read(DRAFT_KEY, null)
+  return draft && { ...draft, condition: normalizeCondition(draft.condition) }
 }
 
 export function saveDraft(draft) {
