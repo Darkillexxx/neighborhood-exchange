@@ -144,7 +144,7 @@ export default function ItemDetails() {
 
   // After deleting, the profile shows the item's name with an Undo button
   const remove = () => {
-    if (removePostedItem(item.id)) navigate('/you', { replace: true, state: { deleted: item } })
+    if (removePostedItem(item.id)) navigate('/you/listings', { replace: true, state: { deleted: item } })
     else showNotice('Could not delete the item')
   }
 

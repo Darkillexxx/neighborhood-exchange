@@ -1,0 +1,20 @@
+.handed-over__caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.handed-over__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.handed-over__options {
+  border-top: 1px solid var(--divider);
+}
