@@ -1,0 +1,385 @@
+/* The Starter Pack flow: move details, essentials, loading, pack and "All set" */
+
+.starter {
+  gap: 24px;
+}
+
+.starter__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.starter__error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+/* Step 1 */
+
+/* the move-in day looks like the address field above it */
+.starter__day {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: none;
+  font-size: 20px;
+  text-align: left;
+}
+
+.starter__budget {
+  display: block;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Step 2: tiles in two columns */
+
+.essentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.essential {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+}
+
+/* a 1.5 px ink border when chosen, drawn as a shadow so the tile does not grow */
+.essential--on {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 0.5px var(--ink);
+}
+
+.essential__check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.essential--on .essential__check {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.essential__name {
+  margin-top: 10px;
+  font-size: 18px;
+  letter-spacing: var(--tracking-tight);
+}
+
+.essential__price,
+.finding__text,
+.finding__needs,
+.pack-card__summary,
+.pack__price,
+.all-set__bar,
+.stop__time,
+.stop__meta,
+.stop__status {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+.essential__price {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Loading */
+
+.finding {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: 40px;
+}
+
+.finding__map {
+  width: calc(100% + 2 * var(--gutter));
+  max-height: 46dvh;
+  margin: 0 calc(-1 * var(--gutter)) auto;
+}
+
+.finding__ring {
+  fill: none;
+  stroke: var(--divider);
+}
+
+.finding__line {
+  stroke: var(--muted);
+  stroke-dasharray: 3 4;
+}
+
+.finding__me {
+  fill: var(--ink);
+}
+
+.finding__dot {
+  animation: finding-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes finding-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.finding__title {
+  max-width: 260px;
+  margin: 24px 0 12px;
+  font-size: var(--text-screen-title);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.finding__text {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.finding__bar {
+  height: 2px;
+  background: linear-gradient(var(--ink), var(--ink)) left / calc(var(--progress) * 100%) 100% no-repeat, var(--divider);
+  transition: background-size 0.3s ease-out;
+}
+
+.finding__needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.finding__need--asked {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finding__dot {
+    animation: none;
+  }
+
+  .finding__bar {
+    transition: none;
+  }
+}
+
+/* Step 3: the pack */
+
+.pack-card .highlight-card {
+  gap: 20px;
+  padding-bottom: 22px;
+}
+
+.pack-card .highlight-card__caption {
+  display: flex;
+  justify-content: space-between;
+  text-transform: none;
+}
+
+.pack-card .highlight-card__figure {
+  font-size: 72px;
+  letter-spacing: -0.04em;
+}
+
+.pack-card__summary {
+  margin: 8px 0 0;
+}
+
+.pack__list {
+  margin: 0;
+  padding: 0;
+}
+
+.pack__list .list-row__body {
+  min-height: 52px;
+  padding: 6px 0;
+}
+
+.pack__price {
+  font-size: 14px;
+}
+
+/* All set */
+
+.all-set {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.all-set__hero {
+  flex: none;
+  height: 330px;
+}
+
+.all-set__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 0;
+  font-size: 13px;
+}
+
+.all-set__bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.all-set__headline {
+  padding: 46px var(--gutter) 0;
+  font-size: 32px;
+  line-height: 44px;
+}
+
+.all-set__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px var(--gutter) 0;
+}
+
+.all-set__summary {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 64px;
+}
+
+.stop__time {
+  flex: none;
+  width: 44px;
+  padding-top: 5px;
+  font-size: 13px;
+}
+
+/* the coloured dot, with a line down to the next stop */
+.stop__dot {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 12px;
+}
+
+.stop__dot::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--stop-tint);
+}
+
+.stop:not(:last-child) .stop__dot::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: -6px;
+  left: 5.5px;
+  border-left: 1px solid var(--divider);
+}
+
+.stop__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stop__name {
+  font-size: 18px;
+}
+
+.stop__meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stop__status {
+  flex: none;
+  margin-top: 2px;
+  padding: 5px 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+}
+
+.stop__status--confirmed {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.all-set__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 16px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 16px;
+}
+
+.all-set__card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}

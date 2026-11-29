@@ -13,7 +13,7 @@ export const NOTIFICATIONS = [
   { id: 'question-ana', type: 'question', tint: 'lilac', title: 'Ana asked about your listing', sub: '“Is it still available?”', minutesAgo: 190, to: '/chats/selling-ana' },
   { id: 'nearby-kitchen', type: 'nearby', tint: 'sky', title: '4 new kitchen things near you', sub: 'Within your radius', minutesAgo: 60 * 26, to: '/nearby?view=list' },
   { id: 'message-lena', type: 'message', tint: 'pink', title: 'Lena: the bed is ready from 10:00', sub: 'Weserstraße', minutesAgo: 60 * 30, to: '/chats/lena' },
-  { id: 'pack-complete', type: 'pack', tint: 'yellow', title: 'Your Starter Pack is 6 of 6', sub: '€170 · 3 neighbours', minutesAgo: 60 * 24 * 4, to: '/' },
+  { id: 'pack-complete', type: 'pack', tint: 'yellow', title: 'Your Starter Pack is 6 of 6', sub: '€170 · 3 neighbours', minutesAgo: 60 * 24 * 4, to: '/starter-pack/pack' },
 ]
 
 /** The seed with real times, newest first. */

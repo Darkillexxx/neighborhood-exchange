@@ -87,7 +87,7 @@ const SEED = [
 ]
 
 /** The Saturday after `now`; on a Saturday that is the next one. */
-function comingSaturday(now) {
+export function comingSaturday(now = new Date()) {
   return addDays(isoDay(now), (6 - now.getDay() + 7) % 7 || 7)
 }
 

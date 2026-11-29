@@ -7,6 +7,11 @@ import Category from './pages/Category.jsx'
 import Nearby from './pages/Nearby.jsx'
 import Search from './pages/Search.jsx'
 import Seller from './pages/Seller.jsx'
+import StarterMove from './pages/StarterMove.jsx'
+import StarterEssentials from './pages/StarterEssentials.jsx'
+import StarterFinding from './pages/StarterFinding.jsx'
+import StarterPack from './pages/StarterPack.jsx'
+import StarterAllSet from './pages/StarterAllSet.jsx'
 import Sell from './pages/Sell.jsx'
 import You from './pages/You.jsx'
 import Saved from './pages/Saved.jsx'
@@ -65,6 +70,11 @@ export default function App() {
         <Route path="/seller/:id" element={<Seller />} />
         <Route path="/nearby" element={<Nearby />} />
         <Route path="/search" element={<Search />} />
+        <Route path="/starter-pack" element={<StarterMove />} />
+        <Route path="/starter-pack/essentials" element={<StarterEssentials />} />
+        <Route path="/starter-pack/finding" element={<StarterFinding />} />
+        <Route path="/starter-pack/pack" element={<StarterPack />} />
+        <Route path="/starter-pack/all-set" element={<StarterAllSet />} />
         <Route path="/post" element={<Sell />} />
         <Route path="/edit/:id" element={<Sell />} />
         <Route path="/chats" element={<Chats />} />
