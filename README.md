@@ -54,12 +54,19 @@ src/
     handovers.js      pickups, handed-over listings, ratings and the story texts
     calendar.js       the move-in calendar
     map.js            radius and positions on the Nearby map
-  assets/icons/       SVG icons exported from Figma, drawn with <Icon>
+    search.js         search, recent searches and the "no results" texts
+    reservations.js   what the user reserved, applied on top of the listings
+    sale.js           the seller page: moving-out sale, "Take all", "Follow"
+    chats.js          conversations, pickup proposals and their times
+    starterPack.js    the Starter Pack: answers, matching, pickups of a reserved pack
+    rooms.js          the room-by-room guide: rooms, things and hotspots
+    van.js            transport options and the route of the pickup day
   assets/illustrations/  item, category and room illustrations exported from Figma (WebP)
-  assets/*.svg        Berlin roofline and the halftone floor plan, coloured with CSS `color`
-  components/         reusable UI pieces (BottomNav, ItemCard, SearchBar, ...)
-  pages/              one file per screen (Home, Nearby, Sell, You, Saved, Settings, ...)
-  useSaved.js, useSettings.js   hooks over the stores in data/
+  assets/halftone-floorplan.svg  the floor plan of the guide's intro, coloured through a CSS mask
+  components/         reusable UI pieces (BottomNav, ItemCard, DuskHero, NoResults, ...)
+  pages/              one file per screen (Home, Nearby, Sell, Chats, You, Settings, ...);
+                      the Starter Pack flow is Starter*.jsx, the room guide Guide*.jsx
+  useSaved.js, useSettings.js, useStarterPlan.js   hooks over the stores in data/
 ```
 
 ## Branches

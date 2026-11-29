@@ -182,8 +182,13 @@
 /* two buttons side by side: the first as wide as its text, the second takes the rest */
 .details__actions {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 12px;
+}
+
+/* tighter than the default 24 px, so "Reserved for you" fits on a 320 px phone */
+.details__actions .button {
+  padding: 0 16px;
 }
 
 .details__confirm {
