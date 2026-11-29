@@ -210,10 +210,10 @@ export default function ItemDetails() {
           </>
         ) : (
           <>
-            <button type="button" className="btn btn--outline" onClick={() => navigate('/inbox')}>
+            <button type="button" className="btn btn--outline" onClick={() => navigate('/chats')}>
               Make offer
             </button>
-            <button type="button" className="btn btn--primary" onClick={() => navigate('/inbox')}>
+            <button type="button" className="btn btn--primary" onClick={() => navigate('/chats')}>
               Message seller
             </button>
           </>

@@ -6,48 +6,42 @@
   z-index: 20;
   width: min(100%, var(--app-width));
   height: calc(var(--nav-height) + var(--nav-inset));
-  padding: 8px 0 var(--nav-inset);
+  padding: 0 calc(var(--gutter) / 2) var(--nav-inset);
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--surface);
-  border-top: 1px solid var(--divider);
+  background: var(--bg);
+  /* the design uses a lighter line here than the row dividers */
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
-/* 76px = a 48px tab plus the 28px gap between tabs in the design.
-   On phones narrower than the design all five tabs shrink together. */
+/* Each tab takes a fifth of the bar, so the whole tab is the touch target */
 .bottom-nav__tab {
-  flex: 0 1 76px;
+  flex: 1;
+  min-height: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 6px;
   color: var(--muted);
-  font-size: 10px;
-  line-height: 12px;
+  font-size: var(--text-tab);
+  line-height: 13px;
+  font-weight: 400;
+}
+
+/* The dot keeps its space on inactive tabs, so labels do not jump between tabs */
+.bottom-nav__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  visibility: hidden;
+}
+
+.bottom-nav__tab--active {
+  color: var(--ink);
   font-weight: 500;
 }
 
-.bottom-nav__tab.is-active {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.bottom-nav__icon {
-  display: grid;
-  place-items: center;
-}
-
-/* Post: a white plus on an ink pill, with a label that is always ink */
-.bottom-nav__tab--primary {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.bottom-nav__tab--primary .bottom-nav__icon {
-  width: 48px;
-  height: 46px;
-  border-radius: var(--radius-pill);
-  background: var(--ink);
-  color: var(--surface);
+.bottom-nav__tab--active .bottom-nav__dot {
+  visibility: visible;
 }
