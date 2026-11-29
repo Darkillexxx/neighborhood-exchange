@@ -33,6 +33,7 @@
 }
 
 .top-bar__icon {
+  position: relative;
   width: 36px;
   height: 36px;
   margin-right: -7px; /* keeps the 22px bell on the page margin */
@@ -42,4 +43,16 @@
   border-radius: 50%;
   background: none;
   flex: none;
+}
+
+/* unread notifications */
+.top-bar__dot {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--blue);
 }

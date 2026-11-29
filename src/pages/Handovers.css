@@ -1,0 +1,70 @@
+.handovers__day {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.handovers__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--divider);
+}
+
+.handover {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.handover__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.handover__text p {
+  margin: 0;
+}
+
+.handover__who {
+  font-size: 17px;
+}
+
+.handover__amount {
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.handover__items {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.handover__rated {
+  flex: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.handover__rated-off {
+  color: var(--divider);
+}
+
+.handovers__kept {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.handovers__share {
+  margin-bottom: 32px;
+}

@@ -3,7 +3,8 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { CircleCheck, ChevronLeft, ChevronRight, Heart, MapPin, Share, Trash2 } from 'lucide-react'
 import ItemImage from '../components/ItemImage.jsx'
 import useSaved from '../useSaved.js'
-import { formatPrice, formatDistance } from '../data/items.js'
+import { formatCondition, formatPrice, formatDistance } from '../data/format.js'
+import { itemSeller } from '../data/items.js'
 import { getAllItems, removePostedItem } from '../data/postedItems.js'
 import { takeFlash } from '../flash.js'
 import './ItemDetails.css'
@@ -23,8 +24,10 @@ function initials(name) {
  * the posted item will.
  */
 export function ItemDetailsContent({ item, children }) {
-  const distance = formatDistance(item.distanceKm)
-  const tags = [item.condition, item.size].filter(Boolean)
+  const distance = formatDistance(item.distance)
+  const seller = itemSeller(item)
+  const area = item.area ?? seller.street
+  const tags = [formatCondition(item.condition), item.size, ...(item.tags ?? [])].filter(Boolean)
 
   return (
     <>
@@ -38,7 +41,7 @@ export function ItemDetailsContent({ item, children }) {
         <h2 className="details__title">{item.title}</h2>
         <p className="details__location">
           <MapPin size={16} strokeWidth={1.9} />
-          {item.mine ? 'Your listing' : `${distance} away`} · {item.area}
+          {item.mine ? 'Your listing' : `${distance} away`} · {area}
         </p>
 
         {tags.length > 0 && (
@@ -58,11 +61,13 @@ export function ItemDetailsContent({ item, children }) {
 
         <div className="seller">
           <span className="seller__avatar" aria-hidden="true">
-            {initials(item.seller.name)}
+            {initials(seller.name)}
           </span>
           <div className="seller__info">
-            <p className="seller__name">{item.seller.name}</p>
-            <p className="seller__since">Neighbor since {item.seller.since}</p>
+            <p className="seller__name">{seller.name}</p>
+            <p className="seller__since">
+              {seller.since ? `Neighbor since ${seller.since}` : `${seller.handovers} handovers`}
+            </p>
           </div>
           {!item.mine && (
             <Link to="/you" className="seller__link">
@@ -76,7 +81,7 @@ export function ItemDetailsContent({ item, children }) {
             <MapPin size={18} strokeWidth={1.9} />
           </span>
           <div>
-            <p className="pickup__title">Pickup in {item.area}</p>
+            <p className="pickup__title">Pickup in {area}</p>
             <p className="pickup__text">
               {item.mine ? 'Near you' : `${distance} away`} · Arrange a time in chat
             </p>
@@ -139,7 +144,7 @@ export default function ItemDetails() {
 
   // After deleting, the profile shows the item's name with an Undo button
   const remove = () => {
-    if (removePostedItem(item.id)) navigate('/you', { replace: true, state: { deleted: item } })
+    if (removePostedItem(item.id)) navigate('/you/listings', { replace: true, state: { deleted: item } })
     else showNotice('Could not delete the item')
   }
 
@@ -210,10 +215,10 @@ export default function ItemDetails() {
           </>
         ) : (
           <>
-            <button type="button" className="btn btn--outline" onClick={() => navigate('/inbox')}>
+            <button type="button" className="btn btn--outline" onClick={() => navigate('/chats')}>
               Make offer
             </button>
-            <button type="button" className="btn btn--primary" onClick={() => navigate('/inbox')}>
+            <button type="button" className="btn btn--primary" onClick={() => navigate('/chats')}>
               Message seller
             </button>
           </>

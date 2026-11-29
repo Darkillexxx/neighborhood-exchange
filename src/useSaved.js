@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
+import { DEFAULT_SAVED } from './data/saved.js'
 
 const KEY = 'nx-saved-items'
 
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) ?? []
+    const stored = JSON.parse(localStorage.getItem(KEY))
+    // a first visit starts with the design's saved items
+    return Array.isArray(stored) ? stored : DEFAULT_SAVED
   } catch {
-    return []
+    return DEFAULT_SAVED
   }
 }
 

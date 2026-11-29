@@ -1,0 +1,30 @@
+.badge {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 22px;
+  margin-top: 6px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.badge--yellow {
+  background: var(--yellow);
+}
+
+.badge--orange {
+  background: var(--orange);
+}
+
+.badge--green {
+  background: var(--green);
+}
+
+.badge--grey {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}

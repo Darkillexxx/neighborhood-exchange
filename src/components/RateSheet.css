@@ -1,0 +1,28 @@
+.rate {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rate__caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rate__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.rate__error {
+  margin: -8px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}

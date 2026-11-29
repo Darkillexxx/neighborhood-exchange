@@ -1,0 +1,63 @@
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.text-field__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 16 px text keeps iPhone Safari from zooming in when the field gets focus */
+.text-field__input {
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.text-field__input::placeholder {
+  color: var(--muted);
+}
+
+.text-field--underline .text-field__input {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  font-size: 20px;
+}
+
+.text-field--underline .text-field__input:focus {
+  outline: none;
+  border-bottom-width: 2px;
+}
+
+.text-field--plain .text-field__input {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.text-field--plain .text-field__input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.text-field__hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.text-field__hint--error {
+  color: var(--danger);
+}

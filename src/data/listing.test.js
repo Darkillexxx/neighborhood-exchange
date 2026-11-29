@@ -7,7 +7,11 @@ import {
   draftFromItem,
   emptyDraft,
   formatPostedAgo,
+  priceHint,
+  stepPrice,
   validateListing,
+  validatePrice,
+  validateWhat,
 } from './listing.js'
 
 const filled = (changes = {}) => ({
@@ -45,6 +49,59 @@ describe('validateListing', () => {
   })
 })
 
+describe('the two steps', () => {
+  const now = new Date(2026, 10, 15, 10)
+
+  test('step 1 checks only the title and photos', () => {
+    expect(validateWhat(filled({ price: '' }))).toEqual({})
+    expect(validateWhat(filled({ title: 'ab' }))).toHaveProperty('title')
+  })
+
+  test('step 2 needs a pickup area', () => {
+    expect(validatePrice(filled({ pickupArea: '  ' }), now)).toHaveProperty('pickupArea')
+  })
+
+  test('step 2 refuses a last day in the past, accepts today', () => {
+    expect(validatePrice(filled({ availableUntil: '2026-11-14' }), now)).toHaveProperty('availableUntil')
+    expect(validatePrice(filled({ availableUntil: '2026-11-15' }), now)).toEqual({})
+  })
+
+  test('a new form is available for a week and offered in Starter Packs', () => {
+    expect(emptyDraft(now)).toMatchObject({ availableUntil: '2026-11-22', inStarterPacks: true })
+  })
+})
+
+describe('stepPrice', () => {
+  test('counts up and down by the step', () => {
+    expect(stepPrice('8', 1)).toBe('9')
+    expect(stepPrice('8', -1)).toBe('7')
+  })
+
+  test('never goes below €1 and starts at €1 from an empty field', () => {
+    expect(stepPrice('1', -1)).toBe('1')
+    expect(stepPrice('', 1)).toBe('1')
+  })
+})
+
+describe('priceHint', () => {
+  const items = [
+    { category: 'lighting', price: 6 },
+    { category: 'lighting', price: 12 },
+    { category: 'lighting', price: 0 },
+    { category: 'lighting', price: 99, mine: true },
+    { category: 'kitchen', price: 8 },
+  ]
+
+  test('gives the range of other people\'s items in the category', () => {
+    expect(priceHint(items, 'lighting')).toBe('Similar lamps nearby go for €6 to €12.')
+    expect(priceHint(items, 'kitchen')).toBe('Similar kitchen things nearby go for about €8.')
+  })
+
+  test('is null when there is nothing to compare with', () => {
+    expect(priceHint(items, 'appliances')).toBeNull()
+  })
+})
+
 describe('cleanPrice', () => {
   test('keeps digits only', () => {
     expect(cleanPrice('€ 85,50')).toBe('8550')
@@ -66,7 +123,7 @@ describe('createListing', () => {
       title: 'Linen sofa',
       price: 85,
       category: 'furniture',
-      distanceKm: 0,
+      distance: 0,
       postedAgo: 'Just listed',
       seller: { name: 'You', since: 2026 },
     })
@@ -82,14 +139,14 @@ describe('createListing', () => {
 
   test('the first photo becomes the cover', () => {
     const item = createListing(filled({ photos: ['cover', 'second'] }), { now })
-    expect(item.image).toBe('cover')
+    expect(item.photos[0]).toBe('cover')
     expect(item.photos).toEqual(['cover', 'second'])
   })
 
   test('without photos the item gets the placeholder of its category', () => {
     const item = createListing(filled({ category: 'appliances' }), { now })
-    expect(item.image).toBeUndefined()
-    expect(item.icon).toBe('WashingMachine')
+    expect(item.photos).toEqual([])
+    expect(item.illustration).toBe('appliance-washer')
   })
 })
 

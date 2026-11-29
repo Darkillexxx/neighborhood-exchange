@@ -3,7 +3,7 @@
 // storage can be full or switched off, and the app should keep working.
 
 import { ITEMS } from './items.js'
-import { formatPostedAgo } from './listing.js'
+import { formatPostedAgo, normalizeCondition } from './listing.js'
 
 const ITEMS_KEY = 'nx-posted-items'
 const DRAFT_KEY = 'nx-post-draft'
@@ -26,9 +26,32 @@ function write(key, value) {
   }
 }
 
+const TINTS = ['yellow', 'blue', 'sky', 'pink', 'green', 'lilac', 'orange']
+
+/**
+ * Brings a listing saved by an earlier version of the app into today's shape:
+ * distance in metres instead of `distanceKm`, a colour token instead of a hex tint,
+ * a `photos` list instead of a single `image`, and today's condition names.
+ */
+export function normalizeStoredItem(item) {
+  return {
+    ...item,
+    distance: item.distance ?? Math.round((item.distanceKm ?? 0) * 1000),
+    tint: TINTS.includes(item.tint) ? item.tint : 'green',
+    photos: item.photos ?? (item.image ? [item.image] : []),
+    status: item.status ?? 'available',
+    tags: item.tags ?? [],
+    condition: normalizeCondition(item.condition),
+  }
+}
+
 /** The user's items, newest first, with an up-to-date "3 hours ago". */
 export function loadPostedItems() {
-  return read(ITEMS_KEY, []).map((item) => ({ ...item, postedAgo: formatPostedAgo(item.postedAt) }))
+  const stored = read(ITEMS_KEY, [])
+  return (Array.isArray(stored) ? stored : []).map((item) => ({
+    ...normalizeStoredItem(item),
+    postedAgo: formatPostedAgo(item.postedAt),
+  }))
 }
 
 /** The user's own items first (newest first), then everyone else's. */
@@ -56,7 +79,8 @@ export function removePostedItem(id) {
 }
 
 export function loadDraft() {
-  return read(DRAFT_KEY, null)
+  const draft = read(DRAFT_KEY, null)
+  return draft && { ...draft, condition: normalizeCondition(draft.condition) }
 }
 
 export function saveDraft(draft) {
@@ -69,4 +93,33 @@ export function clearDraft() {
   } catch {
     // nothing to clear
   }
+}
+
+// My listings: the three tabs and the item status each one shows
+export const LISTING_TABS = [
+  { id: 'live', label: 'Live', status: 'available' },
+  { id: 'reserved', label: 'Reserved', status: 'reserved' },
+  { id: 'handed-over', label: 'Handed over', status: 'gone' },
+]
+
+/** How many listings each tab has: { live: 1, reserved: 0, 'handed-over': 0 } */
+export function countByTab(items) {
+  return Object.fromEntries(LISTING_TABS.map((tab) => [tab.id, items.filter((item) => item.status === tab.status).length]))
+}
+
+/**
+ * The listing after "Mark as handed over". `to` says who picked it up:
+ * { kind: 'chat' | 'kiez' | 'outside', name, tint? }.
+ */
+export function markHandedOver(item, to, now = new Date()) {
+  return { ...item, status: 'gone', handedOverTo: to, handedOverAt: now.toISOString().slice(0, 16) }
+}
+
+/**
+ * Views, saves and chats of a listing. There is no tracking yet, so these are
+ * mock numbers that stay the same for the same listing.
+ */
+export function listingStats(item) {
+  const seed = [...item.id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0)
+  return { views: 12 + (seed % 40), saves: seed % 5, chats: seed % 3 }
 }

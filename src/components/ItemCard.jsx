@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
 import ItemImage from './ItemImage.jsx'
 import heartIcon from '../assets/icons/heart.svg'
-import { formatPrice, formatDistance } from '../data/items.js'
+import { formatPrice, formatDistance } from '../data/format.js'
 import './ItemCard.css'
 
 export default function ItemCard({ item, saved, onToggleSave }) {
@@ -18,7 +18,7 @@ export default function ItemCard({ item, saved, onToggleSave }) {
           </p>
           <h3 className="item-card__title">{item.title}</h3>
           <p className="item-card__meta">
-            {formatDistance(item.distanceKm)} · {item.postedAgo}
+            {formatDistance(item.distance)} · {item.postedAgo}
           </p>
         </div>
       </Link>

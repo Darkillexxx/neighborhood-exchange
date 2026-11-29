@@ -1,19 +1,26 @@
+import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
 import pinIcon from '../assets/icons/pin.svg'
 import bellIcon from '../assets/icons/bell.svg'
-import { CURRENT_LOCATION } from '../data/items.js'
+import useSettings from '../useSettings.js'
+import { getNotifications, loadReadIds } from '../data/notifications.js'
 import './TopBar.css'
 
 export default function TopBar() {
+  const [settings] = useSettings()
+  const readIds = loadReadIds()
+  const unread = getNotifications().filter((n) => !readIds.includes(n.id)).length
+
   return (
     <header className="top-bar">
-      <button type="button" className="top-bar__location" aria-label={`Location: ${CURRENT_LOCATION}`}>
+      <Link to="/settings/neighbourhood" className="top-bar__location" aria-label={`Neighbourhood: ${settings.neighbourhood}. Change`}>
         <Icon src={pinIcon} />
-        <span>{CURRENT_LOCATION}</span>
-      </button>
-      <button type="button" className="top-bar__icon" aria-label="Notifications">
+        <span>{settings.neighbourhood}</span>
+      </Link>
+      <Link to="/you/notifications" className="top-bar__icon" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}>
         <Icon src={bellIcon} />
-      </button>
+        {unread > 0 && <span className="top-bar__dot" aria-hidden="true" />}
+      </Link>
     </header>
   )
 }
