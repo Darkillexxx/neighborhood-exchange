@@ -9,6 +9,7 @@ import PageFooter from '../components/PageFooter.jsx'
 import ScreenHeader from '../components/ScreenHeader.jsx'
 import useSaved from '../useSaved.js'
 import { getCategory } from '../data/categories.js'
+import { openChat } from '../data/chats.js'
 import { formatCondition, formatDistance, formatPrice, formatTitle } from '../data/format.js'
 import { itemSeller } from '../data/items.js'
 import { getAllItems, removePostedItem } from '../data/postedItems.js'
@@ -56,8 +57,11 @@ export default function ItemDetails() {
   // Back to where the user came from; a shared link has nowhere to go back to
   const back = () => (location.key === 'default' ? navigate('/') : navigate(-1))
 
+  // "Message" and "Reserve" both lead to the chat with the seller about this item
+  const openItemChat = () => navigate(`/chats/${openChat(item.sellerId, [item.id])}`)
+
   const reserveItem = () => {
-    if (reserve([item.id])) navigate('/chats')
+    if (reserve([item.id])) openItemChat()
     else showNotice('Could not reserve. Try again.')
   }
 
@@ -158,7 +162,7 @@ export default function ItemDetails() {
               </>
             ) : (
               <>
-                <Button variant="secondary" onClick={() => navigate('/chats')}>
+                <Button variant="secondary" onClick={openItemChat}>
                   Message
                 </Button>
                 {canReserve(item) ? (

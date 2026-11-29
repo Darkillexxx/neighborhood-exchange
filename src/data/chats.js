@@ -67,7 +67,7 @@ const SEED = [
     ],
   },
   {
-    id: 'ana',
+    id: 'selling-ana', // not "ana": Ana also sells, and a buying chat takes the seller's id
     role: 'selling',
     person: { name: 'Ana', tint: 'pink', about: 'New in Neukölln · 600 m' },
     subject: 'Table lamp',
@@ -225,6 +225,154 @@ export function chatItems(chat, items) {
 /** What the chat is about, for the list: "Sofa", or the titles of its items. */
 export function chatSubject(chat, items = []) {
   return chat.subject ?? chat.item?.title ?? chatItems(chat, items).map((item) => item.title).join(', ')
+}
+
+function joinTitles(titles) {
+  if (titles.length < 2) return titles[0] ?? ''
+  return `${titles.slice(0, -1).join(', ')} and ${titles.at(-1)}`
+}
+
+/**
+ * The yellow banner of a conversation: what it is about, the price, a status
+ * line, the item whose picture is shown and where a tap leads.
+ */
+export function chatBanner(chat, items = []) {
+  if (chat.item) {
+    return { title: chat.item.title, price: chat.item.price, status: chat.statusText ?? 'Your listing', picture: chat.item, to: null }
+  }
+  const list = chatItems(chat, items)
+  const reserved = list.filter((item) => item.status === 'reserved' && item.reservedBy === 'me').length
+  let status = 'Not reserved yet'
+  if (reserved > 0) status = reserved === list.length ? 'Reserved for you' : `${reserved} of ${list.length} reserved for you`
+  return {
+    title: chat.title ?? joinTitles(list.map((item) => item.title)),
+    price: list.reduce((sum, item) => sum + item.price, 0),
+    status,
+    picture: list[0] ?? null,
+    to: list[0] ? `/item/${list[0].id}` : null,
+  }
+}
+
+function dayLabel(day, now) {
+  const days = daysBetween(parseDay(day), now)
+  if (days === 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  return shortDay(day)
+}
+
+/** Messages grouped by day, oldest first: [{ day, label: 'Today', messages }]. */
+export function messagesByDay(messages, now = new Date()) {
+  return messages.reduce((groups, message) => {
+    const day = isoDay(new Date(message.at))
+    const last = groups.at(-1)
+    if (last?.day === day) return [...groups.slice(0, -1), { ...last, messages: [...last.messages, message] }]
+    return [...groups, { day, label: dayLabel(day, now), messages: [message] }]
+  }, [])
+}
+
+function updateChat(chats, id, change) {
+  return chats.map((chat) => (chat.id === id ? change(chat) : chat))
+}
+
+/** The chats with the user's message added to one of them. An empty message changes nothing. */
+export function addMessage(chats, id, text, now = new Date()) {
+  const clean = text.trim()
+  if (!clean) return chats
+  const message = { id: `m-${now.getTime()}`, kind: 'text', from: 'me', text: clean, at: now.toISOString() }
+  return updateChat(chats, id, (chat) => ({ ...chat, messages: [...chat.messages, message] }))
+}
+
+/** The chats with one pickup proposal accepted. */
+export function acceptProposal(chats, id, messageId) {
+  return updateChat(chats, id, (chat) => ({
+    ...chat,
+    messages: chat.messages.map((message) => (message.id === messageId ? { ...message, accepted: true } : message)),
+  }))
+}
+
+/**
+ * The chats with a new pickup time added to one of them. It replaces the
+ * earlier proposal and keeps its place unless another one is given.
+ * `from` is 'me' for "Send new time" and 'them' when a seller offers a slot.
+ */
+export function proposeTime(chats, id, { day, time, place, from = 'me' }, now = new Date()) {
+  return updateChat(chats, id, (chat) => ({
+    ...chat,
+    messages: [
+      ...chat.messages,
+      {
+        id: `p-${now.getTime()}`,
+        kind: 'proposal',
+        from,
+        day,
+        time,
+        place: place ?? latestProposal(chat)?.place ?? '',
+        accepted: false,
+        at: now.toISOString(),
+      },
+    ],
+  }))
+}
+
+/**
+ * What a proposal card shows: its caption and its state.
+ * 'open': the user can accept or change it; 'waiting': the user's own proposal;
+ * 'accepted'; 'replaced': a newer proposal exists.
+ */
+export function proposalView(chat, proposal, name) {
+  let caption = 'Pickup proposal'
+  if (proposal.from === 'me') caption = 'You proposed'
+  else if (chat.role === 'selling') caption = `${name} proposes`
+
+  let state = proposal.from === 'me' ? 'waiting' : 'open'
+  if (proposal.accepted) state = 'accepted'
+  else if (proposal.id !== latestProposal(chat).id) state = 'replaced'
+
+  return { caption, state }
+}
+
+export const PICK_TIMES = ['10:00', '11:30', '13:00', '15:00', '17:00']
+
+/**
+ * The day chips of "Pick a time": the proposed day with the day before and
+ * after ("Fri 13", "Sat 14", "Sun 15"), never starting in the past.
+ */
+export function pickDays(day, now = new Date()) {
+  const today = isoDay(now)
+  const before = addDays(day, -1)
+  const start = before < today ? today : before
+  return [0, 1, 2].map((offset) => {
+    const id = addDays(start, offset)
+    const date = parseDay(id)
+    return { id, label: `${date.toLocaleDateString('en-GB', { weekday: 'short' })} ${date.getDate()}` }
+  })
+}
+
+/**
+ * The chats with a buying chat for this seller that covers the items: an
+ * existing chat gets the items it does not have yet, otherwise a new, empty
+ * chat is put first. The same list when nothing has to change.
+ */
+export function ensureChat(chats, sellerId, itemIds) {
+  const existing = chats.find((chat) => chat.role === 'buying' && chat.sellerId === sellerId)
+  if (!existing) return [{ id: sellerId, role: 'buying', sellerId, itemIds, unread: false, messages: [] }, ...chats]
+  const missing = itemIds.filter((id) => !existing.itemIds.includes(id))
+  if (missing.length === 0) return chats
+  // the seed's short names ("Sofa") no longer describe the chat
+  return updateChat(chats, existing.id, (chat) => ({
+    ...chat,
+    subject: undefined,
+    title: undefined,
+    itemIds: [...chat.itemIds, ...missing],
+  }))
+}
+
+/** Finds or starts the chat with a seller about these items, stores it and returns its id. */
+export function openChat(sellerId, itemIds, now = new Date()) {
+  const chats = loadChats(now)
+  const next = ensureChat(chats, sellerId, itemIds)
+  if (next !== chats) saveChats(next)
+  return next.find((chat) => chat.role === 'buying' && chat.sellerId === sellerId).id
 }
 
 /**

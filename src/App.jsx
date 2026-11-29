@@ -22,6 +22,7 @@ import SettingsRadius from './pages/SettingsRadius.jsx'
 import SettingsLanguage from './pages/SettingsLanguage.jsx'
 import ItemDetails from './pages/ItemDetails.jsx'
 import Chats from './pages/Chats.jsx'
+import Chat from './pages/Chat.jsx'
 import Welcome from './pages/Welcome.jsx'
 import { readJson, writeJson } from './data/storage.js'
 
@@ -67,6 +68,7 @@ export default function App() {
         <Route path="/post" element={<Sell />} />
         <Route path="/edit/:id" element={<Sell />} />
         <Route path="/chats" element={<Chats />} />
+        <Route path="/chats/:id" element={<Chat />} />
         <Route path="/inbox" element={<Navigate to="/chats" replace />} />
         <Route path="/you" element={<You />} />
         <Route path="/you/saved" element={<Saved />} />

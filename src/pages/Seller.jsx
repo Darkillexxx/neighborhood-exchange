@@ -5,6 +5,7 @@ import Button from '../components/Button.jsx'
 import ItemCard from '../components/ItemCard.jsx'
 import PageFooter from '../components/PageFooter.jsx'
 import ScreenHeader from '../components/ScreenHeader.jsx'
+import { openChat } from '../data/chats.js'
 import { sortByDistance } from '../data/items.js'
 import { getAllItems } from '../data/postedItems.js'
 import { reserve } from '../data/reservations.js'
@@ -40,7 +41,7 @@ export default function Seller() {
   }
 
   const takeEverything = () => {
-    if (reserve(offer.ids)) navigate('/chats')
+    if (reserve(offer.ids)) navigate(`/chats/${openChat(id, offer.ids)}`)
     else setFailed(true)
   }
 
