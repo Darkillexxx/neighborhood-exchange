@@ -8,14 +8,14 @@ export const CATEGORIES = [
   { id: 'appliances', label: 'Appliances', tint: 'sky', illustration: 'appliance-washer', nearYou: 86 },
   { id: 'kitchen', label: 'Kitchen', tint: 'pink', illustration: 'kitchen-pot', nearYou: 153 },
   { id: 'lighting', label: 'Lighting', tint: 'green', illustration: 'home-lamp', nearYou: 97 },
-  { id: 'bedroom', label: 'Bedroom', tint: 'lilac', illustration: 'furniture-bed', nearYou: 120 },
-  { id: 'plants', label: 'Plants', tint: 'green', illustration: 'home-plant', nearYou: 64 },
-  { id: 'electronics', label: 'Electronics', tint: 'sky', illustration: 'electronics-radio', nearYou: 75 },
-  { id: 'books', label: 'Books', tint: 'orange', illustration: 'home-books', nearYou: 58 },
-  { id: 'bikes', label: 'Bikes', tint: 'yellow', illustration: 'sports-bike', nearYou: 31 },
-  { id: 'kids', label: 'Kids', tint: 'pink', illustration: 'kids-toy', nearYou: 40 },
-  { id: 'sports', label: 'Sports', tint: 'lilac', illustration: 'sports-ball', nearYou: 27 },
-  { id: 'free', label: 'Free', tint: 'orange', illustration: 'free-box', nearYou: 112 },
+  { id: 'bedroom', label: 'Bedroom', tint: 'lilac', illustration: 'bedding-bed', nearYou: 120 },
+  { id: 'plants', label: 'Plants', tint: 'green', illustration: 'garden-plant', nearYou: 64 },
+  { id: 'electronics', label: 'Electronics', tint: 'sky', illustration: 'computer-laptop', nearYou: 75 },
+  { id: 'books', label: 'Books', tint: 'orange', illustration: 'books', nearYou: 58 },
+  { id: 'bikes', label: 'Bikes', tint: 'yellow', illustration: 'bike', nearYou: 31 },
+  { id: 'kids', label: 'Kids', tint: 'pink', illustration: 'toys-teddy', nearYou: 40 },
+  { id: 'sports', label: 'Sports', tint: 'lilac', illustration: 'sports-basketball', nearYou: 27 },
+  { id: 'free', label: 'Free', tint: 'orange', illustration: 'free-gift', nearYou: 112 },
 ]
 
 /** Sub-filters on a category page. Only Furniture has them in the design. */

@@ -11,7 +11,7 @@ export const PRICE_MAX = 10000
 export const POST_CATEGORIES = [
   { id: 'furniture', label: 'Furniture', illustration: 'furniture-sofa', tint: 'yellow' },
   { id: 'appliances', label: 'Appliances', illustration: 'appliance-washer', tint: 'sky' },
-  { id: 'other', label: 'Other', illustration: 'free-box', tint: 'orange' },
+  { id: 'other', label: 'Other', illustration: 'other-box', tint: 'orange' },
 ]
 
 export const CONDITIONS = ['Like new', 'Good', 'Well used']
