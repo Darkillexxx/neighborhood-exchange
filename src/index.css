@@ -37,9 +37,9 @@
   --gutter: 24px;         /* side padding of every screen */
 
   --app-width: 440px;
-  /* Bottom navigation: 1px border + 8px + 62px of content. Its bottom inset is
-     24px in the design and grows on phones with a home indicator. */
-  --nav-height: 71px;
+  /* Bottom navigation: 84px in the design = 1px border + 59px of tabs + a 24px
+     bottom inset, which grows on phones with a home indicator. */
+  --nav-height: 60px;
   --nav-inset: max(24px, env(safe-area-inset-bottom, 0px));
 
   font-family: var(--font-sans);

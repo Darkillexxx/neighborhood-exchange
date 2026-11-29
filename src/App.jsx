@@ -9,10 +9,14 @@ import Profile from './pages/Profile.jsx'
 import ItemDetails from './pages/ItemDetails.jsx'
 import Placeholder from './pages/Placeholder.jsx'
 
+// The only screens with the bottom navigation. Every other screen (item page,
+// flows, chat thread, settings, sub-pages of You) has none.
+// All categories and Category browse join this list with #9.
+const SCREENS_WITH_NAV = ['/', '/nearby', '/chats', '/you']
+
 export default function App() {
-  // The item page and the Post/Edit form have their own action bar instead of the bottom navigation
   const { pathname } = useLocation()
-  const showNav = !pathname.startsWith('/item/') && !pathname.startsWith('/edit/') && pathname !== '/post'
+  const showNav = SCREENS_WITH_NAV.includes(pathname)
   // Nearby is a full-screen map: the page itself must not scroll
   const isMap = pathname === '/nearby'
 
@@ -30,9 +34,10 @@ export default function App() {
         <Route path="/post" element={<PostItem />} />
         <Route path="/edit/:id" element={<PostItem />} />
         <Route
-          path="/inbox"
-          element={<Placeholder icon={MessageSquare} title="Inbox" text="Chats with buyers and sellers will appear here." />}
+          path="/chats"
+          element={<Placeholder icon={MessageSquare} title="Chats" text="Chats with buyers and sellers will appear here." />}
         />
+        <Route path="/inbox" element={<Navigate to="/chats" replace />} />
         <Route path="/you" element={<Profile />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
