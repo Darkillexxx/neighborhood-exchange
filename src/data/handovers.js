@@ -38,10 +38,6 @@ export const PICKUPS = [
   },
 ]
 
-// The neighbour the user chatted with last, offered first in "Who picked it up?".
-// Chats come with #16; until then this stands in for them.
-export const RECENT_CHAT = { name: 'Ana', tint: 'green', day: '2026-11-19' }
-
 /** A pickup with its seller and items filled in, as the screens use it. */
 function pickupEntry(pickup) {
   const items = pickup.items.map((line) => ({ ...line, item: getItem(line.itemId) }))

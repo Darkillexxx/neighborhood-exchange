@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { MessageSquare } from 'lucide-react'
 import BottomNav from './components/BottomNav.jsx'
 import Home from './pages/Home.jsx'
 import Categories from './pages/Categories.jsx'
@@ -22,7 +21,7 @@ import SettingsMoveIn from './pages/SettingsMoveIn.jsx'
 import SettingsRadius from './pages/SettingsRadius.jsx'
 import SettingsLanguage from './pages/SettingsLanguage.jsx'
 import ItemDetails from './pages/ItemDetails.jsx'
-import Placeholder from './pages/Placeholder.jsx'
+import Chats from './pages/Chats.jsx'
 import Welcome from './pages/Welcome.jsx'
 import { readJson, writeJson } from './data/storage.js'
 
@@ -67,10 +66,7 @@ export default function App() {
         <Route path="/search" element={<Search />} />
         <Route path="/post" element={<Sell />} />
         <Route path="/edit/:id" element={<Sell />} />
-        <Route
-          path="/chats"
-          element={<Placeholder icon={MessageSquare} title="Chats" text="Chats with buyers and sellers will appear here." />}
-        />
+        <Route path="/chats" element={<Chats />} />
         <Route path="/inbox" element={<Navigate to="/chats" replace />} />
         <Route path="/you" element={<You />} />
         <Route path="/you/saved" element={<Saved />} />
