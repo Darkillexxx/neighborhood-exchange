@@ -1,0 +1,79 @@
+.sell-price__stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sell-price__step {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+}
+
+.sell-price__amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  min-width: 0;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.sell-price__amount input {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+}
+
+.sell-price__amount input:focus {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.sell-price__note {
+  margin: -8px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+  text-align: center;
+}
+
+.sell-price__note--error {
+  color: var(--danger);
+}
+
+.sell-price__packs {
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--yellow);
+}
+
+.sell-price__packs-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sell-price__packs-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.sell-price__packs-sub {
+  font-size: 13px;
+}

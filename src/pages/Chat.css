@@ -1,0 +1,203 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* The header stays in view while the messages scroll under it */
+.chat__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 14px;
+  border-bottom: 1px solid var(--divider);
+  background: var(--bg);
+}
+
+.chat__who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat__name {
+  margin: 0 0 2px;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.chat__about,
+.chat__day,
+.chat__banner-status,
+.proposal__caption,
+.proposal__state {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono);
+}
+
+.chat__about {
+  color: var(--muted);
+}
+
+.chat__thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px var(--gutter) 20px;
+}
+
+.chat__banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--yellow);
+}
+
+.chat__banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.chat__banner-title {
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat__day {
+  padding: 14px 0 8px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chat__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the user's messages are black on the right, the other person's white on the left */
+.chat__bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.chat__bubble--me {
+  align-self: flex-end;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.chat__bubble--them {
+  align-self: flex-start;
+  background: var(--surface);
+}
+
+.proposal {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(300px, 88%);
+  padding: 16px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.proposal__caption {
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.proposal__when {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+
+.proposal__place {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.proposal__state {
+  margin-top: 10px;
+}
+
+.proposal__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.proposal__actions .button {
+  flex: 1;
+}
+
+.proposal__actions .proposal__state {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* next to "Waiting for Lena" the button is only as wide as its text */
+.proposal__actions .proposal__state + .button {
+  flex: none;
+}
+
+.chat__suggest {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+
+/* Sticky, not fixed: the browser keeps a focused field above the on-screen keyboard */
+.chat__composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px var(--gutter) calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--divider);
+  background: var(--bg);
+}
+
+.chat__composer .text-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat__send {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 18px;
+}
+
+.chat__send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

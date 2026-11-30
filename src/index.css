@@ -1,33 +1,51 @@
-/* Design tokens taken from the MVP screens.
-   Change colors here and the whole app follows. */
+/* Design tokens of the Field Notes design (Figma page "kiez · Field Notes UI").
+   Change a value here and the whole app follows. */
 :root {
-  --green-900: #285e46;   /* primary buttons, active tab, Post button */
-  --green-700: #43725d;
-  --green-100: #edf2e9;   /* soft green fills: condition chips, pickup card */
-  --bg: #f6faf4;          /* app background */
-  --surface: #ffffff;     /* cards, inputs */
-  --chip: #eef2eb;        /* inactive chips */
-  --text: #203b31;
-  --body: #5d6e63;        /* longer paragraphs */
-  --muted: #6b786f;       /* secondary text, placeholders, inactive tabs */
-  --border: #e2e8df;
-  --desk: #e8ede5;        /* page color around the phone column on desktop */
+  --bg: #f3f1ea;          /* app background, bottom navigation */
+  --ink: #151515;         /* text, primary buttons, selected chips */
+  --muted: #6b6862;       /* secondary text, inactive tabs */
+  --divider: rgba(21, 21, 21, 0.15); /* row dividers, borders */
+  --surface: #ffffff;     /* cards, inputs, text on ink */
+  --yellow: #f6de4c;      /* highlight cards */
+  --blue: #2350e6;        /* unread dots, "you are here" */
+  --sky: #8ed4f0;         /* pastel disc, map water */
+  --pink: #f5c8c4;        /* pastel disc */
+  --green: #cde6c3;       /* pastel disc, soft fills */
+  --lilac: #c4b7f2;       /* pastel disc */
+  --orange: #ee8a4e;      /* pastel disc, price-drop badge */
+  --map-land: #eae6dc;    /* map background, page around the phone column on desktop */
+  --dusk-dark: #2a1c19;   /* roofline silhouette */
+  /* hero cards */
+  --dusk: linear-gradient(180deg, rgb(224, 122, 69) 0%, rgb(238, 154, 98) 26%, rgb(217, 160, 143) 44%, rgb(168, 152, 180) 62%, rgb(110, 115, 151) 80%, rgb(74, 79, 107) 100%);
+  /* not in the Field Notes palette: kept for delete and error states until the design has one */
+  --danger: #b4382f;
 
-  --radius-sm: 10px;
-  --radius: 14px;         /* photos */
-  --radius-lg: 16px;      /* cards, search field */
-  --radius-pill: 999px;
+  /* Both fonts are loaded in main.jsx; the rest is the fallback while they download */
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* labels, meta lines, counters */
+
+  /* Type scale measured on the Home frame */
+  --text-screen-title: 40px; /* "Saved.", "Settings.": large title of sub-screens */
+  --text-hero: 30px;
+  --text-title: 22px;     /* row titles */
+  --text-mono: 12px;
+  --text-tab: 11px;
+  --tracking-tight: -0.02em; /* Geist titles */
+  --tracking-mono: 0.02em;   /* Geist Mono */
+
+  --radius: 10px;         /* cards, photos, inputs */
+  --radius-pill: 999px;   /* buttons, chips */
+  --gutter: 24px;         /* side padding of every screen */
 
   --app-width: 440px;
-  /* Bottom navigation: 1px border + 8px + 62px of content. Its bottom inset is
-     24px in the design and grows on phones with a home indicator. */
-  --nav-height: 71px;
+  /* Bottom navigation: 84px in the design = 1px border + 59px of tabs + a 24px
+     bottom inset, which grows on phones with a home indicator. */
+  --nav-height: 60px;
   --nav-inset: max(24px, env(safe-area-inset-bottom, 0px));
 
-  /* Inter is loaded in main.jsx; the rest is the fallback while it downloads */
-  font-family: "Inter Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: var(--text);
-  background: var(--desk);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--map-land);
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -60,7 +78,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--green-700);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -71,8 +89,6 @@ a {
   min-height: 100dvh;
   margin: 0 auto;
   background: var(--bg);
-  /* room for the action bar at the bottom of the item page */
-  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
 
 /* screens with the bottom navigation leave room for it instead (class set in App.jsx) */
@@ -89,12 +105,29 @@ a {
 
 @media (min-width: 480px) {
   .app {
-    box-shadow: 0 0 0 1px var(--border), 0 10px 40px rgba(29, 38, 33, 0.08);
+    box-shadow: 0 0 0 1px var(--divider), 0 10px 40px color-mix(in srgb, var(--ink) 8%, transparent);
   }
 }
 
 .screen {
-  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 0;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 0;
+}
+
+/* A sub-screen of You, Settings or Sell: header, title, content, and a footer
+   button that sits at the bottom of the phone (PageFooter) */
+.sub-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+}
+
+/* mono line under a screen title ("We tell you when a price drops.") */
+.sub-screen__lead {
+  margin: -8px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 /* Read by screen readers, not shown */
@@ -110,73 +143,7 @@ a {
   border: 0;
 }
 
-/* Shared buttons */
-.icon-btn {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--text);
-}
-
-.icon-btn.is-saved {
-  color: #c2453b;
-}
-
-.btn {
-  height: 52px;
-  border-radius: var(--radius);
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.btn--outline {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-}
-
-.btn--primary {
-  border: 0;
-  background: var(--green-900);
-  color: #fff;
-}
-
-.btn--danger {
-  border: 0;
-  background: #b4382f;
-  color: #fff;
-}
-
-.btn--danger-text {
-  color: #b4382f;
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-/* Bar fixed to the bottom of the screen with one or two buttons (item page, Post) */
-.action-bar {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  width: min(100%, var(--app-width));
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 10px;
-  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-}
-
-/* Short message that floats above the action bar */
+/* Short message that floats above the buttons at the bottom */
 .toast {
   position: fixed;
   bottom: 100px;
@@ -186,7 +153,7 @@ a {
   margin: 0;
   padding: 8px 14px;
   border-radius: var(--radius-pill);
-  background: var(--text);
-  color: #fff;
+  background: var(--ink);
+  color: var(--surface);
   font-size: 13px;
 }

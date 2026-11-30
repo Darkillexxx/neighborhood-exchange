@@ -1,0 +1,123 @@
+.you {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.you__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.you__brand {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+
+.you__settings {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: var(--tracking-mono);
+}
+
+.you__hello {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.you__greeting {
+  margin: 10px 0 0;
+  font-size: var(--text-screen-title);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.you__meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.you__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.you__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.you__stat-figure {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.you__stat-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.you__promo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 22px 20px;
+  border-radius: var(--radius);
+  background: var(--dusk);
+  color: var(--surface);
+}
+
+.you__promo-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.you__promo-text {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.you__menu {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--divider);
+}
+
+.you__menu-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.you__count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}

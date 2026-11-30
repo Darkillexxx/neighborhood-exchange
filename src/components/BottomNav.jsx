@@ -1,37 +1,30 @@
-import { NavLink } from 'react-router-dom'
-import Icon from './Icon.jsx'
-import homeIcon from '../assets/icons/home.svg'
-import mapIcon from '../assets/icons/map.svg'
-import plusIcon from '../assets/icons/plus.svg'
-import messageIcon from '../assets/icons/message.svg'
-import userIcon from '../assets/icons/user.svg'
+import { NavLink, useLocation } from 'react-router-dom'
 import './BottomNav.css'
 
+// Text-only tabs with a dot above the active one, as in the design
 const TABS = [
-  { to: '/', label: 'Home', icon: homeIcon, end: true },
-  { to: '/nearby', label: 'Nearby', icon: mapIcon },
-  { to: '/post', label: 'Post', icon: plusIcon, primary: true },
-  { to: '/inbox', label: 'Inbox', icon: messageIcon },
-  { to: '/you', label: 'You', icon: userIcon },
+  { to: '/', label: 'Home' },
+  { to: '/nearby', label: 'Nearby' },
+  { to: '/post', label: 'Sell' },
+  { to: '/chats', label: 'Chats' },
+  { to: '/you', label: 'You' },
 ]
 
 export default function BottomNav() {
+  const { pathname } = useLocation()
+  // The category pages belong to Home: its tab stays active on them
+  const inHome = pathname === '/' || pathname === '/categories' || pathname.startsWith('/category/')
+
   return (
     <nav className="bottom-nav" aria-label="Main">
-      {TABS.map(({ to, label, icon, end, primary }) => (
+      {TABS.map(({ to, label }) => (
         <NavLink
           key={to}
           to={to}
-          end={end}
-          className={({ isActive }) =>
-            ['bottom-nav__tab', primary && 'bottom-nav__tab--primary', isActive && 'is-active']
-              .filter(Boolean)
-              .join(' ')
-          }
+          end={to === '/'}
+          className={({ isActive }) => ((to === '/' ? inHome : isActive) ? 'bottom-nav__tab bottom-nav__tab--active' : 'bottom-nav__tab')}
         >
-          <span className="bottom-nav__icon">
-            <Icon src={icon} />
-          </span>
+          <span className="bottom-nav__dot" aria-hidden="true" />
           <span className="bottom-nav__label">{label}</span>
         </NavLink>
       ))}

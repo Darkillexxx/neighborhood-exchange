@@ -1,44 +1,86 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* the dot after the neighbourhood name */
+.home__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.home__hero {
+  height: 300px;
+}
+
+.home__hero .dusk-hero__content {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.home__caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+.home__headline {
+  margin-top: 28px;
+  line-height: 38px;
+}
+
+/* the hero's button stays as wide as its text, at the bottom left */
+.home__build {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .home__section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: var(--tracking-mono);
 }
 
 .home__section-head h2 {
   margin: 0;
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: 700;
+  font: inherit;
 }
 
 .home__section-head a {
-  flex: none; /* on narrow phones the heading wraps, the link does not */
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--green-900);
-}
-
-.home__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.home__empty {
-  padding: 40px 16px;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
   color: var(--muted);
-  font-size: 14px;
 }
 
-.home__empty p {
+.home__categories {
   margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--divider);
 }
 
-.home__empty-title {
-  color: var(--text);
-  font-weight: 600;
-  margin-bottom: 4px !important;
+.home__categories .list-row__body {
+  min-height: 76px;
+}
+
+.home__categories .list-row__title {
+  font-size: var(--text-title);
+  letter-spacing: var(--tracking-tight);
+}
+
+.home__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
 }

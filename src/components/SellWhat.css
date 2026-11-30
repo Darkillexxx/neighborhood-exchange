@@ -1,0 +1,75 @@
+.sell-what__photos {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  scrollbar-width: none;
+}
+
+.sell-what__add,
+.sell-what__photo {
+  position: relative;
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius);
+}
+
+.sell-what__add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px dashed var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* the file input is hidden, so its focus shows on the box */
+.sell-what__add:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.sell-what__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.sell-what__remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--surface);
+}
+
+.sell-what__remove svg {
+  box-sizing: content-box;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.sell-what__hint {
+  margin: -10px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.sell-what__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -1,0 +1,12 @@
+.sell:focus {
+  outline: none;
+}
+
+.sell__notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+  font-size: 14px;
+}

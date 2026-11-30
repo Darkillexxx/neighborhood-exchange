@@ -1,0 +1,32 @@
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category__lead {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+/* the chip row scrolls edge to edge on narrow phones */
+.category .chip-group {
+  margin: 0 calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+
+.category .chip {
+  padding: 0 14px;
+}
+
+.category__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

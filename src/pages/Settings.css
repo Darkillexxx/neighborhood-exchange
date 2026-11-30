@@ -1,0 +1,88 @@
+.settings__section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--divider);
+}
+
+.settings__value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.settings__switch {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.settings__switch .switch {
+  flex: 1;
+}
+
+.settings__footer {
+  margin: 12px 0 32px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* sub-screens */
+.settings-edit__preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.settings-edit__preview-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.settings-edit__preview-note {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.settings-edit__list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--divider);
+}
+
+.settings-edit__note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.settings-edit__error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.settings-edit__hint {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}

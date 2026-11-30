@@ -1,0 +1,25 @@
+.pick-time__caption,
+.pick-time__note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.pick-time__caption {
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.pick-time__title {
+  margin: -6px 0 4px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+.pick-time__note {
+  margin: 8px 0 12px;
+}

@@ -1,0 +1,15 @@
+.disc {
+  display: grid;
+  place-items: center;
+  width: var(--disc-size);
+  height: var(--disc-size);
+  border-radius: 50%;
+  background: var(--disc-tint);
+  overflow: hidden;
+}
+
+.disc__image {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}

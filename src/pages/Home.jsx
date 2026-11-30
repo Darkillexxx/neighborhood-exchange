@@ -1,45 +1,63 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import TopBar from '../components/TopBar.jsx'
-import SearchBar from '../components/SearchBar.jsx'
-import CategoryChips from '../components/CategoryChips.jsx'
-import ItemCard from '../components/ItemCard.jsx'
-import useSaved from '../useSaved.js'
-import { CATEGORIES, filterItems } from '../data/items.js'
-import { getAllItems } from '../data/postedItems.js'
+import BrandHeader from '../components/BrandHeader.jsx'
+import Button from '../components/Button.jsx'
+import Disc from '../components/Disc.jsx'
+import DuskHero from '../components/DuskHero.jsx'
+import ListRow from '../components/ListRow.jsx'
+import useSettings from '../useSettings.js'
+import { weekdayName } from '../data/calendar.js'
+import { HOME_CATEGORY_IDS, getCategory } from '../data/categories.js'
+import { formatTitle } from '../data/format.js'
+import { illustrationUrl } from '../data/pictures.js'
 import './Home.css'
 
+/** The entry screen: the Starter Pack hero and a way into the categories. */
 export default function Home() {
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('all')
-  const { isSaved, toggle } = useSaved()
-
-  const [allItems] = useState(getAllItems) // the user's own posts first
-  const items = filterItems(allItems, { query, category })
+  const [settings] = useSettings()
 
   return (
     <main className="screen home">
-      <TopBar />
-      <SearchBar value={query} onChange={setQuery} />
-      <CategoryChips categories={CATEGORIES} active={category} onChange={setCategory} />
+      <BrandHeader
+        right={
+          <Link to="/settings/neighbourhood" aria-label={`Neighbourhood: ${settings.neighbourhood}. Change`}>
+            {settings.neighbourhood}
+            <span className="home__dot" aria-hidden="true" />
+          </Link>
+        }
+      />
 
-      <div className="home__section-head">
-        <h2>Fresh in your neighborhood</h2>
-        <Link to="/nearby">See all</Link>
-      </div>
+      <DuskHero variant="card" className="home__hero">
+        <p className="home__caption">Starter Pack</p>
+        <h1 className="dusk-hero__headline home__headline">
+          <span>Moving in?</span>
+          <span style={{ '--indent': '1.15em' }}>Be ready by</span>
+          <span style={{ '--indent': '2.45em' }}>{weekdayName(settings.movedIn)}.</span>
+        </h1>
+        <Button variant="on-colour" size="small" to="/starter-pack" className="home__build">
+          Build mine
+        </Button>
+      </DuskHero>
 
-      {items.length > 0 ? (
-        <div className="home__grid">
-          {items.map((item) => (
-            <ItemCard key={item.id} item={item} saved={isSaved(item.id)} onToggleSave={toggle} />
+      <section aria-labelledby="home-browse">
+        <div className="home__section-head">
+          <h2 id="home-browse">Browse</h2>
+          <Link to="/categories">
+            See all <span aria-hidden="true">→</span>
+            <span className="visually-hidden"> categories</span>
+          </Link>
+        </div>
+        <ul className="home__categories">
+          {HOME_CATEGORY_IDS.map(getCategory).map((category) => (
+            <ListRow
+              key={category.id}
+              to={`/category/${category.id}`}
+              leading={<Disc tint={category.tint} src={illustrationUrl(category.illustration)} />}
+              title={formatTitle(category.label)}
+              trailing={<span className="home__count">{category.nearYou} near you</span>}
+            />
           ))}
-        </div>
-      ) : (
-        <div className="home__empty">
-          <p className="home__empty-title">Nothing found nearby</p>
-          <p>Try another word or category.</p>
-        </div>
-      )}
+        </ul>
+      </section>
     </main>
   )
 }

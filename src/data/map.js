@@ -4,10 +4,14 @@
 // direction (`bearing`, degrees clockwise from north) from the user, and the
 // screen turns those into a position around the user's dot.
 
-export const RADIUS_MIN = 100
-export const RADIUS_MAX = 2000
+// Settings · Search radius: a slider from 500 m to 5 km, 2 km by default
+export const RADIUS_MIN = 500
+export const RADIUS_MAX = 5000
 export const RADIUS_STEP = 100
-export const RADIUS_DEFAULT = 800
+export const RADIUS_DEFAULT = 2000
+
+// The design's "640 listings" within 2 km, scaled with the square of the radius
+const LISTINGS_PER_KM2 = 160
 
 /** Keeps a radius in meters inside the slider range and on a 100 m step. */
 export function clampRadius(meters) {
@@ -23,7 +27,7 @@ export function formatRadius(meters) {
 
 /** True when the item is at most `radius` meters away. */
 export function isWithinRadius(item, radius) {
-  return item.distanceKm * 1000 <= radius
+  return item.distance <= radius
 }
 
 /**
@@ -32,7 +36,7 @@ export function isWithinRadius(item, radius) {
  * @returns {{ x: number, y: number }}
  */
 export function itemOffset(item) {
-  const meters = item.distanceKm * 1000
+  const meters = item.distance
   const angle = ((item.bearing ?? 0) * Math.PI) / 180
   // `|| 0` turns -0 (e.g. straight east) into a plain 0
   return {
@@ -44,4 +48,10 @@ export function itemOffset(item) {
 /** Short price for a map pin: "FREE" or "€85". */
 export function pinLabel(item) {
   return item.price === 0 ? 'FREE' : `€${item.price}`
+}
+
+/** Rough number of listings inside a radius, for "≈ 25 min walk · 640 listings". */
+export function estimateListings(meters) {
+  const km = meters / 1000
+  return Math.round((km * km * LISTINGS_PER_KM2) / 10) * 10
 }

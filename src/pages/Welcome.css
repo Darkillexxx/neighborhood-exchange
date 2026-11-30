@@ -1,0 +1,54 @@
+.welcome {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* 560 px in the design; shorter phones keep the button on the first screen */
+.welcome__hero {
+  flex: none;
+  height: clamp(400px, 66dvh, 560px);
+}
+
+.welcome__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(58px + env(safe-area-inset-top, 0px)) var(--gutter) 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: var(--tracking-mono);
+}
+
+.welcome__headline {
+  padding: 92px var(--gutter) 0;
+  line-height: 44px;
+}
+
+.welcome__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px var(--gutter) calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.welcome__lead {
+  margin: 0;
+  font-size: var(--text-screen-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.welcome__text {
+  max-width: 250px;
+  margin: 14px 0 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.welcome .button {
+  margin-top: auto;
+}

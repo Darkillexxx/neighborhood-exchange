@@ -1,140 +1,153 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { LocateFixed } from 'lucide-react'
-import TopBar from '../components/TopBar.jsx'
-import SearchBar from '../components/SearchBar.jsx'
-import CategoryChips from '../components/CategoryChips.jsx'
-import RadiusControl from '../components/RadiusControl.jsx'
-import ItemImage from '../components/ItemImage.jsx'
-import { CATEGORIES, filterItems, formatPrice } from '../data/items.js'
+import { Link, useSearchParams } from 'react-router-dom'
+import ChipGroup from '../components/ChipGroup.jsx'
+import Disc from '../components/Disc.jsx'
+import ListRow from '../components/ListRow.jsx'
+import useSettings from '../useSettings.js'
+import { filterItems, itemSeller, sortByDistance } from '../data/items.js'
+import { QUICK_FILTERS } from '../data/categories.js'
+import { formatDistance, formatPrice, formatWalk } from '../data/format.js'
 import { getAllItems } from '../data/postedItems.js'
-import { RADIUS_DEFAULT, formatRadius, isWithinRadius, itemOffset, pinLabel } from '../data/map.js'
+import { formatRadius, isWithinRadius, itemOffset, pinLabel } from '../data/map.js'
+import { itemPictureUrl } from '../data/pictures.js'
 import './Nearby.css'
 
-// Map scale: screen pixels per meter. The map stays put; the slider grows the circle.
-const PX_PER_M = 0.16
+// Map scale: screen pixels per metre (1 km ≈ 160 px)
+const SCALE = 0.16
+const WORLD = 8000 // drawn area around the user, in metres
 
-// The drawn city, in meters: square blocks with streets between them.
-// A street crossing sits right under the user.
-const BLOCK = 520
-const STREET = 70
-const PERIOD = BLOCK + STREET
-const WORLD = 20000 // drawn area around the user, in meters; bigger than any screen
-const PARKS = [
-  { col: 1, row: -1 },
-  { col: -2, row: 0 },
+// The drawing: a few named streets and the canal, in metres from the user
+const STREETS = [
+  { name: 'Sonnenallee', d: 'M -4000 900 L 4000 -1700', width: 46, label: { x: 1500, y: -820, angle: -18 } },
+  { name: 'Karl-Marx-Str.', d: 'M -900 -4000 L 300 4000', width: 46, label: { x: -560, y: -1400, angle: 81 } },
+  { name: 'Weserstraße', d: 'M -4000 -300 L 4000 -2400', width: 30, label: { x: -1500, y: 120, angle: -15 } },
+  { name: '', d: 'M -4000 2200 L 4000 -500', width: 30 },
+  { name: '', d: 'M 600 -4000 L 1900 4000', width: 30 },
+  { name: '', d: 'M -2300 -4000 L -1200 4000', width: 30 },
+  { name: '', d: 'M -4000 -1700 L 4000 -3800', width: 24 },
 ]
-
-function blockRect({ col, row }) {
-  return { x: col * PERIOD + STREET / 2, y: row * PERIOD + STREET / 2 }
-}
+const CANAL = 'M -4000 -2600 C -2000 -2300 -800 -1900 400 -2300 S 2600 -3300 4000 -3000'
 
 export default function Nearby() {
-  const [query, setQuery] = useState('')
+  const [settings] = useSettings()
+  const [params, setParams] = useSearchParams()
+  const view = params.get('view') === 'list' ? 'list' : 'map'
   const [category, setCategory] = useState('all')
-  const [radius, setRadius] = useState(RADIUS_DEFAULT)
+  const [selectedId, setSelectedId] = useState(null)
 
-  const scale = PX_PER_M
-  const circle = radius * scale
-  // The user's own posts sit right under their dot, so the map leaves them out
+  // The user's own posts sit right under their dot, so Nearby leaves them out
   const [nearbyItems] = useState(() => getAllItems().filter((item) => !item.mine))
-  const items = filterItems(nearbyItems, { query, category })
-  const inRadius = items.filter((item) => isWithinRadius(item, radius))
+  const items = sortByDistance(filterItems(nearbyItems, { category }).filter((item) => isWithinRadius(item, settings.radius)))
+  const selected = items.find((item) => item.id === selectedId) ?? items[0]
 
-  // Lower pins are drawn on top, so overlapping pins read like a stack
-  const pins = items
-    .map((item) => ({ item, offset: itemOffset(item), near: isWithinRadius(item, radius) }))
-    .sort((a, b) => a.offset.y - b.offset.y)
+  const setView = (next) => setParams(next === 'list' ? { view: 'list' } : {}, { replace: true })
+  const count = `${items.length} ${items.length === 1 ? 'thing' : 'things'}`
 
   return (
-    <main className="nearby">
-      <div className="screen nearby__head">
-        <TopBar />
-        <SearchBar value={query} onChange={setQuery} />
-        <CategoryChips categories={CATEGORIES} active={category} onChange={setCategory} />
+    <main className={`nearby nearby--${view}`}>
+      <div className="nearby__top">
+        <div className="nearby__pill">
+          <Link to="/search" className="nearby__where">
+            <span className="visually-hidden">Search in </span>
+            {settings.neighbourhood} · within {formatRadius(settings.radius)}
+          </Link>
+          <button type="button" className="nearby__switch" onClick={() => setView(view === 'map' ? 'list' : 'map')}>
+            {view === 'map' ? 'List' : 'Map'}
+          </button>
+        </div>
+        <ChipGroup label="Categories" options={QUICK_FILTERS} value={category} onChange={setCategory} variant="white" className="nearby__chips" />
       </div>
 
-      <div className="nearby__map-area">
-        <section className="map" aria-label="Map of items near you">
-          {/* Streets and blocks, drawn in meters and scaled to pixels with one CSS transform */}
-          <div className="map__world" style={{ transform: `scale(${scale})` }} aria-hidden="true">
-            <svg
-              width={WORLD}
-              height={WORLD}
-              viewBox={`${-WORLD / 2} ${-WORLD / 2} ${WORLD} ${WORLD}`}
-              style={{ left: -WORLD / 2, top: -WORLD / 2 }}
-            >
-              <defs>
-                <pattern
-                  id="blocks"
-                  width={PERIOD}
-                  height={PERIOD}
-                  x={STREET / 2}
-                  y={STREET / 2}
-                  patternUnits="userSpaceOnUse"
-                >
-                  <rect width={BLOCK} height={BLOCK} rx="40" fill="var(--map-block)" />
-                </pattern>
-              </defs>
-              <rect x={-WORLD / 2} y={-WORLD / 2} width={WORLD} height={WORLD} fill="var(--map-street)" />
-              <rect x={-WORLD / 2} y={-WORLD / 2} width={WORLD} height={WORLD} fill="url(#blocks)" />
-              {PARKS.map((park) => {
-                const { x, y } = blockRect(park)
-                return (
-                  <rect key={`${park.col},${park.row}`} x={x} y={y} width={BLOCK} height={BLOCK} rx="40" fill="var(--map-park)" />
-                )
-              })}
-            </svg>
-          </div>
-
-          <span className="map__street-label" aria-hidden="true">
-            Bundesallee
-          </span>
-
-          <div className="map__circle" style={{ width: circle * 2, height: circle * 2 }} aria-hidden="true" />
-          <span className="map__me" aria-label="You are here" role="img" />
-
-          {pins.map(({ item, offset, near }) => (
-            <Link
-              key={item.id}
-              to={`/item/${item.id}`}
-              className={`map-pin${near ? '' : ' map-pin--far'}`}
-              style={{ transform: `translate(${offset.x * scale}px, ${offset.y * scale}px)` }}
-              aria-label={`${item.title}, ${formatPrice(item.price)}`}
-            >
-              <span className="map-pin__body">
-                <ItemImage item={item} iconSize={18} className="map-pin__photo" />
-                <span className="map-pin__price">{pinLabel(item)}</span>
-              </span>
-            </Link>
-          ))}
-
-          {items.length === 0 ? (
-            <p className="map__empty">No items match your search.</p>
-          ) : (
-            inRadius.length === 0 && (
-              <p className="map__empty">Nothing within {formatRadius(radius)}. Try a bigger radius.</p>
-            )
-          )}
-
-          <button
-            type="button"
-            className="map__locate"
-            onClick={() => setRadius(RADIUS_DEFAULT)}
-            aria-label={`Back to ${formatRadius(RADIUS_DEFAULT)} around me`}
+      {view === 'map' && (
+        <section className="map" aria-label="Map of things near you">
+          <svg
+            className="map__drawing"
+            viewBox={`${-WORLD / 2} ${-WORLD / 2} ${WORLD} ${WORLD}`}
+            style={{ width: WORLD * SCALE, height: WORLD * SCALE }}
+            aria-hidden="true"
           >
-            <LocateFixed size={22} strokeWidth={1.8} />
-          </button>
-        </section>
+            <rect x={-WORLD / 2} y={-WORLD / 2} width={WORLD} height={WORLD} className="map__land" />
+            <path d={CANAL} className="map__water" />
+            {STREETS.map((street) => (
+              <path key={street.d} d={street.d} className="map__street" style={{ strokeWidth: street.width }} />
+            ))}
+            {STREETS.filter((s) => s.name).map(({ name, label }) => (
+              <text key={name} x={label.x} y={label.y} transform={`rotate(${label.angle} ${label.x} ${label.y})`} className="map__label">
+                {name}
+              </text>
+            ))}
+            <circle r={settings.radius} className="map__radius" />
+          </svg>
 
-        <div className="nearby__radius">
-          <RadiusControl value={radius} onChange={setRadius} />
+          <span className="map__me" role="img" aria-label="You are here" />
+
+          {items.map((item) => {
+            const { x, y } = itemOffset(item)
+            const isSelected = item.id === selected?.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={isSelected ? 'map-pin map-pin--selected' : 'map-pin'}
+                style={{ transform: `translate(${x * SCALE}px, ${y * SCALE}px)`, '--pin-tint': `var(--${item.tint})` }}
+                onClick={() => setSelectedId(item.id)}
+                aria-pressed={isSelected}
+                aria-label={`${item.title}, ${formatPrice(item.price)}, ${formatDistance(item.distance)}`}
+              >
+                <span className="map-pin__dot" aria-hidden="true" />
+                <span className="map-pin__label" aria-hidden="true">
+                  {pinLabel(item) === 'FREE' ? 'Free' : pinLabel(item)}
+                  {isSelected && ` · ${item.title}`}
+                </span>
+              </button>
+            )
+          })}
+        </section>
+      )}
+
+      <section className="nearby__sheet" aria-labelledby="nearby-count">
+        {view === 'map' && <span className="nearby__handle" aria-hidden="true" />}
+        <div className="nearby__sheet-head">
+          <h1 id="nearby-count" className="nearby__title">
+            {count}
+            <br />
+            within a walk.
+          </h1>
+          <p className="nearby__sort">Sort: nearest</p>
         </div>
 
-        <p className="visually-hidden" aria-live="polite">
-          {inRadius.length} {inRadius.length === 1 ? 'item' : 'items'} within {formatRadius(radius)}
-        </p>
-      </div>
+        {items.length === 0 && <p className="nearby__empty">Nothing here yet. Try another filter or a bigger radius in Settings.</p>}
+
+        {view === 'map' && selected && (
+          <Link to={`/item/${selected.id}`} className="nearby__card">
+            <Disc tint={selected.tint} src={itemPictureUrl(selected)} size={52} />
+            <span className="nearby__card-text">
+              <span className="nearby__card-title">
+                {selected.title} <span className="nearby__card-price">{formatPrice(selected.price)}</span>
+              </span>
+              <span className="nearby__card-meta">
+                {formatDistance(selected.distance)} · {formatWalk(selected.distance)} · {itemSeller(selected)?.name}
+              </span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+
+        {view === 'list' && (
+          <ul className="nearby__list">
+            {items.map((item) => (
+              <ListRow
+                key={item.id}
+                to={`/item/${item.id}`}
+                leading={<Disc tint={item.tint} src={itemPictureUrl(item)} size={52} />}
+                title={item.title}
+                sub={`${formatDistance(item.distance)} · ${itemSeller(item)?.name}`}
+                trailing={formatPrice(item.price)}
+              />
+            ))}
+          </ul>
+        )}
+      </section>
     </main>
   )
 }

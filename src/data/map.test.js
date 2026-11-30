@@ -3,6 +3,7 @@ import {
   RADIUS_MAX,
   RADIUS_MIN,
   clampRadius,
+  estimateListings,
   formatRadius,
   isWithinRadius,
   itemOffset,
@@ -11,13 +12,13 @@ import {
 
 describe('clampRadius', () => {
   test('rounds to the nearest 100 m', () => {
-    expect(clampRadius(840)).toBe(800)
-    expect(clampRadius(850)).toBe(900)
+    expect(clampRadius(1840)).toBe(1800)
+    expect(clampRadius(1850)).toBe(1900)
   })
 
   test('stays inside the slider range', () => {
     expect(clampRadius(0)).toBe(RADIUS_MIN)
-    expect(clampRadius(5000)).toBe(RADIUS_MAX)
+    expect(clampRadius(9000)).toBe(RADIUS_MAX)
   })
 })
 
@@ -34,7 +35,7 @@ describe('formatRadius', () => {
 })
 
 describe('isWithinRadius', () => {
-  const sofa = { distanceKm: 0.4 }
+  const sofa = { distance: 400 }
 
   test('includes an item exactly on the edge', () => {
     expect(isWithinRadius(sofa, 400)).toBe(true)
@@ -47,21 +48,21 @@ describe('isWithinRadius', () => {
 
 describe('itemOffset', () => {
   test('north is straight up', () => {
-    expect(itemOffset({ distanceKm: 0.5, bearing: 0 })).toEqual({ x: 0, y: -500 })
+    expect(itemOffset({ distance: 500, bearing: 0 })).toEqual({ x: 0, y: -500 })
   })
 
   test('east is to the right', () => {
-    expect(itemOffset({ distanceKm: 0.5, bearing: 90 })).toEqual({ x: 500, y: 0 })
+    expect(itemOffset({ distance: 500, bearing: 90 })).toEqual({ x: 500, y: 0 })
   })
 
   test('south-west is down and to the left', () => {
-    const { x, y } = itemOffset({ distanceKm: 1, bearing: 225 })
+    const { x, y } = itemOffset({ distance: 1000, bearing: 225 })
     expect(x).toBe(-707)
     expect(y).toBe(707)
   })
 
   test('an item without a bearing is treated as straight north', () => {
-    expect(itemOffset({ distanceKm: 0.2 })).toEqual({ x: 0, y: -200 })
+    expect(itemOffset({ distance: 200 })).toEqual({ x: 0, y: -200 })
   })
 })
 
@@ -72,5 +73,16 @@ describe('pinLabel', () => {
 
   test('other items show the price in euros', () => {
     expect(pinLabel({ price: 45 })).toBe('€45')
+  })
+})
+
+describe('estimateListings', () => {
+  test('matches the design: 640 listings within 2 km', () => {
+    expect(estimateListings(2000)).toBe(640)
+  })
+
+  test('grows with the area and rounds to tens', () => {
+    expect(estimateListings(500)).toBe(40)
+    expect(estimateListings(5000)).toBe(4000)
   })
 })
