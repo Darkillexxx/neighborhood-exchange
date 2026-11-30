@@ -91,11 +91,6 @@ a {
   background: var(--bg);
 }
 
-/* room for the action bar at the bottom of the item page (class set in App.jsx) */
-.app--action {
-  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-}
-
 /* screens with the bottom navigation leave room for it instead (class set in App.jsx) */
 .app--with-nav {
   padding-bottom: calc(var(--nav-height) + var(--nav-inset) + 16px);
@@ -148,73 +143,7 @@ a {
   border: 0;
 }
 
-/* Shared buttons */
-.icon-btn {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--ink);
-}
-
-.icon-btn.is-saved {
-  color: var(--danger);
-}
-
-.btn {
-  height: 52px;
-  border-radius: var(--radius);
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.btn--outline {
-  border: 1px solid var(--divider);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.btn--primary {
-  border: 0;
-  background: var(--ink);
-  color: var(--surface);
-}
-
-.btn--danger {
-  border: 0;
-  background: var(--danger);
-  color: var(--surface);
-}
-
-.btn--danger-text {
-  color: var(--danger);
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-/* Bar fixed to the bottom of the screen with one or two buttons (item page, Post) */
-.action-bar {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  width: min(100%, var(--app-width));
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 10px;
-  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px));
-  background: var(--surface);
-  border-top: 1px solid var(--divider);
-}
-
-/* Short message that floats above the action bar */
+/* Short message that floats above the buttons at the bottom */
 .toast {
   position: fixed;
   bottom: 100px;

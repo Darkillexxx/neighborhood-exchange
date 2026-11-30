@@ -2,25 +2,28 @@ import { useState } from 'react'
 import BottomSheet from './BottomSheet.jsx'
 import Button from './Button.jsx'
 import RadioRow from './RadioRow.jsx'
-import { RECENT_CHAT } from '../data/handovers.js'
 import { shortDay } from '../data/calendar.js'
+import { loadChats, recentBuyer } from '../data/chats.js'
 import './HandedOverSheet.css'
 
-const OPTIONS = [
-  { id: 'chat', title: RECENT_CHAT.name, sub: `Chatted · ${shortDay(RECENT_CHAT.day)}` },
-  { id: 'kiez', title: 'Someone else on kiez', sub: 'Choose from your chats' },
-  { id: 'outside', title: 'Not through kiez', sub: 'We’ll just close the listing' },
-]
-
 const BUYERS = {
-  chat: { kind: 'chat', name: RECENT_CHAT.name, tint: RECENT_CHAT.tint },
   kiez: { kind: 'kiez', name: 'Someone on kiez' },
   outside: { kind: 'outside', name: 'Not through kiez' },
 }
 
 /** "Who picked it up?", opened by "Sold" on a listing. */
 export default function HandedOverSheet({ item, onClose, onConfirm }) {
-  const [choice, setChoice] = useState('chat')
+  // The neighbour who asked about a listing last is offered first
+  const [buyer] = useState(() => recentBuyer(loadChats()))
+  const [choice, setChoice] = useState(buyer ? 'chat' : 'kiez')
+
+  const options = [
+    buyer && { id: 'chat', title: buyer.name, sub: `Chatted · ${shortDay(buyer.day)}` },
+    { id: 'kiez', title: 'Someone else on kiez', sub: 'Choose from your chats' },
+    { id: 'outside', title: 'Not through kiez', sub: 'We’ll just close the listing' },
+  ].filter(Boolean)
+
+  const confirm = () => onConfirm(choice === 'chat' ? { kind: 'chat', name: buyer.name, tint: buyer.tint } : BUYERS[choice])
 
   return (
     <BottomSheet open={Boolean(item)} onClose={onClose} title="Who picked it up?">
@@ -35,7 +38,7 @@ export default function HandedOverSheet({ item, onClose, onConfirm }) {
             it up?
           </h2>
           <div role="radiogroup" aria-label="Who picked it up" className="handed-over__options">
-            {OPTIONS.map((option) => (
+            {options.map((option) => (
               <RadioRow
                 key={option.id}
                 name="picked-up-by"
@@ -47,7 +50,7 @@ export default function HandedOverSheet({ item, onClose, onConfirm }) {
               />
             ))}
           </div>
-          <Button onClick={() => onConfirm(BUYERS[choice])}>Mark as handed over</Button>
+          <Button onClick={confirm}>Mark as handed over</Button>
         </>
       )}
     </BottomSheet>

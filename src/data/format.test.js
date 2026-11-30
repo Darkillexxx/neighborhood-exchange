@@ -1,5 +1,12 @@
 import { describe, expect, test } from 'vitest'
-import { formatCondition, formatDistance, formatPrice, formatWalk } from './format.js'
+import { formatCondition, formatDistance, formatPrice, formatTitle, formatWalk } from './format.js'
+
+describe('formatTitle', () => {
+  test('ends the title with one period', () => {
+    expect(formatTitle('Two-seater sofa')).toBe('Two-seater sofa.')
+    expect(formatTitle('Still there? ')).toBe('Still there?')
+  })
+})
 
 describe('formatPrice', () => {
   test('shows "Free" for a price of zero', () => {

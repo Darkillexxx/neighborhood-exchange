@@ -1,0 +1,85 @@
+/* Sizes are measured on the frames; each variant only moves the pieces */
+.dusk-hero {
+  --tower-scale: 1;
+  --tower-x: 81%;
+  --tower-top: 140px;
+  --skyline-height: 145px;
+  --sun-x: 70%;
+  --sun-y: 215px;
+  position: relative;
+  overflow: hidden;
+  background: var(--dusk);
+  color: var(--surface);
+}
+
+.dusk-hero__sun {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--yellow) 45%, var(--surface)) 35%, transparent);
+  opacity: 0.75;
+}
+
+.dusk-hero__tower,
+.dusk-hero__skyline {
+  position: absolute;
+  fill: var(--dusk-dark);
+}
+
+.dusk-hero__tower {
+  left: var(--tower-x);
+  top: var(--tower-top);
+  width: calc(38px * var(--tower-scale));
+  height: calc(420px * var(--tower-scale));
+  transform: translateX(-50%);
+}
+
+.dusk-hero__skyline {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--skyline-height);
+}
+
+.dusk-hero__content {
+  position: relative;
+  height: 100%;
+}
+
+/* Staggered headline: every line is a block with its own indent */
+.dusk-hero__headline {
+  margin: 0;
+  font-size: var(--text-hero);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
+  /* white on the light part of the sky is below AA without a soft shadow */
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--dusk-dark) 45%, transparent);
+}
+
+.dusk-hero__headline span {
+  display: block;
+  padding-left: var(--indent, 0);
+}
+
+.dusk-hero--card {
+  --tower-scale: 0.87;
+  --tower-x: 84.6%;
+  --tower-top: -34px;
+  --skyline-height: 86px;
+  --sun-x: 67%;
+  --sun-y: 117px;
+  border-radius: var(--radius);
+}
+
+.dusk-hero--header {
+  --tower-scale: 0.8;
+  --tower-x: 84%;
+  --tower-top: 16px;
+  --skyline-height: 72px;
+  --sun-x: 67%;
+  --sun-y: 131px;
+}

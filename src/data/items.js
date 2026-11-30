@@ -22,6 +22,7 @@ export const ITEMS = [
     distance: 450,
     bearing: 20,
     status: 'reserved',
+    reservedBy: 'me', // the chat with Jonas says "Reserved for you"
     condition: 'Good',
     tags: ['Pickup only', 'Needs a van'],
     description: 'Grey fabric, 160 cm wide. Two small marks on the left arm, cushions washable. Has to go before I move out on 20 November.',
@@ -365,14 +366,16 @@ function matchesCategory(item, category) {
 /**
  * Items for a category chip, an optional sub-filter (e.g. "sofas") and search text.
  * @param {typeof ITEMS} items
- * @param {{ query?: string, category?: string, subcategory?: string }} filter
+ * `free` keeps only free things inside the category (the "Free" chip of a category page).
+ * @param {{ query?: string, category?: string, subcategory?: string, free?: boolean }} filter
  * @returns {typeof ITEMS} a new list; `items` is not changed
  */
-export function filterItems(items, { query = '', category = 'all', subcategory } = {}) {
+export function filterItems(items, { query = '', category = 'all', subcategory, free = false } = {}) {
   const search = query.trim().toLowerCase()
   return items.filter(
     (item) =>
       matchesCategory(item, category) &&
+      (!free || item.price === 0) &&
       (!subcategory || item.subcategory === subcategory) &&
       item.title.toLowerCase().includes(search),
   )

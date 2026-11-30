@@ -1,36 +1,22 @@
 import { Link } from 'react-router-dom'
-import Icon from './Icon.jsx'
 import ItemImage from './ItemImage.jsx'
-import heartIcon from '../assets/icons/heart.svg'
-import { formatPrice, formatDistance } from '../data/format.js'
+import { formatDistance, formatPrice } from '../data/format.js'
+import { statusLabel } from '../data/reservations.js'
 import './ItemCard.css'
 
-export default function ItemCard({ item, saved, onToggleSave }) {
-  const isFree = item.price === 0
+/**
+ * White card of an item grid: picture on a disc, title, "€60 · 450 m".
+ * A reserved or gone item says so instead of the distance.
+ */
+export default function ItemCard({ item, showDistance = true }) {
+  const status = statusLabel(item)
+  const meta = [formatPrice(item.price), status ?? (showDistance && formatDistance(item.distance))].filter(Boolean)
 
   return (
-    <article className="item-card">
-      <Link to={`/item/${item.id}`} className="item-card__link">
-        <ItemImage item={item} className="item-card__image" />
-        <div className="item-card__body">
-          <p className={`item-card__price${isFree ? ' item-card__price--free' : ''}`}>
-            {formatPrice(item.price)}
-          </p>
-          <h3 className="item-card__title">{item.title}</h3>
-          <p className="item-card__meta">
-            {formatDistance(item.distance)} · {item.postedAgo}
-          </p>
-        </div>
-      </Link>
-      <button
-        type="button"
-        className={`item-card__save${saved ? ' is-saved' : ''}`}
-        aria-label={saved ? `Remove ${item.title} from saved` : `Save ${item.title}`}
-        aria-pressed={saved}
-        onClick={() => onToggleSave(item.id)}
-      >
-        <Icon src={heartIcon} size={17} />
-      </button>
-    </article>
+    <Link to={`/item/${item.id}`} className={item.status === 'gone' ? 'item-card item-card--gone' : 'item-card'}>
+      <ItemImage item={item} className="item-card__image" />
+      <span className="item-card__title">{item.title}</span>
+      <span className="item-card__meta">{meta.join(' · ')}</span>
+    </Link>
   )
 }
