@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
+import ScreenHeader from '../components/ScreenHeader.jsx'
 import SellWhat from '../components/SellWhat.jsx'
 import SellPrice from '../components/SellPrice.jsx'
 import SellLive from '../components/SellLive.jsx'
+import useBack from '../useBack.js'
 import useSettings from '../useSettings.js'
 import {
   MAX_PHOTOS,
@@ -33,9 +35,14 @@ const STORAGE_FULL = 'Could not save: the photos take too much space. Try fewer 
  * existing listing.
  */
 export default function Sell() {
+  const { id } = useParams()
+  // the key starts the flow over when "Edit" on the live screen changes the address
+  return <SellFlow key={id ?? 'new'} editId={id} />
+}
+
+function SellFlow({ editId }) {
   const navigate = useNavigate()
-  const location = useLocation()
-  const { id: editId } = useParams()
+  const close = useBack('/')
   const [settings] = useSettings()
   const editing = editId ? loadPostedItems().find((item) => item.id === editId) : null
 
@@ -60,6 +67,7 @@ export default function Sell() {
   if (editId && !editing) {
     return (
       <main className="screen sub-screen">
+        <ScreenHeader to="/you/listings" label="My listings" />
         <p>This listing does not exist any more.</p>
       </main>
     )
@@ -67,11 +75,6 @@ export default function Sell() {
 
   const update = (changes) => setDraft((prev) => ({ ...prev, ...changes }))
   const errors = { 1: validateWhat(draft), 2: validatePrice(draft) }
-
-  const close = () => {
-    if (location.key === 'default') navigate('/')
-    else navigate(-1)
-  }
 
   const addPhotos = async (files) => {
     const room = MAX_PHOTOS - draft.photos.length

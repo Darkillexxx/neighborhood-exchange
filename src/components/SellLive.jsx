@@ -29,7 +29,8 @@ export default function SellLive({ item, radius, onAnother, onDone }) {
             <p className="sell-live__title">{item.title}</p>
             <p className="sell-live__price">{formatPrice(item.price)}</p>
           </div>
-          <Link to={`/edit/${item.id}`} className="sell-live__edit">
+          {/* replace: closing the edit form then leaves the Sell flow instead of showing an empty form */}
+          <Link to={`/edit/${item.id}`} replace className="sell-live__edit">
             Edit
           </Link>
         </div>

@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import ChipGroup from '../components/ChipGroup.jsx'
 import ItemCard from '../components/ItemCard.jsx'
 import NoResults from '../components/NoResults.jsx'
 import ScreenHeader from '../components/ScreenHeader.jsx'
 import ScreenTitle from '../components/ScreenTitle.jsx'
+import useBack from '../useBack.js'
 import useSettings from '../useSettings.js'
 import { categoryFilters, getCategory } from '../data/categories.js'
 import { formatTitle } from '../data/format.js'
@@ -16,8 +17,7 @@ import './Category.css'
 /** One category (/category/:id): filter chips and a grid of items, nearest first. */
 export default function Category() {
   const { id } = useParams()
-  const navigate = useNavigate()
-  const location = useLocation()
+  const back = useBack('/categories')
   const [settings] = useSettings()
   const [filter, setFilter] = useState('all')
   // "Widen" only widens this page; the radius in Settings stays as it is
@@ -37,10 +37,7 @@ export default function Category() {
 
   return (
     <main className="screen category">
-      <ScreenHeader
-        onBack={() => (location.key === 'default' ? navigate('/categories') : navigate(-1))}
-        right={<span>{settings.neighbourhood}</span>}
-      />
+      <ScreenHeader onBack={back} right={<span>{settings.neighbourhood}</span>} />
       <div>
         <ScreenTitle>{formatTitle(category.label)}</ScreenTitle>
         <p className="category__lead">{category.nearYou} near you · nearest first</p>

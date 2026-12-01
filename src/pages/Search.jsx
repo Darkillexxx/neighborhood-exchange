@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { Search as SearchIcon } from 'lucide-react'
 import Chip from '../components/Chip.jsx'
 import Disc from '../components/Disc.jsx'
 import ListRow from '../components/ListRow.jsx'
 import NoResults from '../components/NoResults.jsx'
 import SectionLabel from '../components/SectionLabel.jsx'
+import useBack from '../useBack.js'
 import useSettings from '../useSettings.js'
 import { itemSeller } from '../data/items.js'
 import { formatDistance, formatPrice } from '../data/format.js'
@@ -17,8 +18,7 @@ import './Search.css'
 
 /** Search by title within the user's radius. Opened from the pill on Nearby. */
 export default function Search() {
-  const navigate = useNavigate()
-  const location = useLocation()
+  const cancel = useBack('/nearby')
   const [settings] = useSettings()
   // The text lives in the URL (?q=lamp), so Back from an item returns to the results
   const [params, setParams] = useSearchParams()
@@ -39,8 +39,6 @@ export default function Search() {
     setRecent(next)
     saveRecent(next)
   }
-
-  const cancel = () => (location.key === 'default' ? navigate('/nearby') : navigate(-1))
 
   return (
     <main className="screen search">

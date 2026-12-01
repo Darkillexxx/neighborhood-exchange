@@ -67,6 +67,7 @@ src/
   pages/              one file per screen (Home, Nearby, Sell, Chats, You, Settings, ...);
                       the Starter Pack flow is Starter*.jsx, the room guide Guide*.jsx
   useSaved.js, useSettings.js, useStarterPlan.js   hooks over the stores in data/
+  useBack.js          "Back" for a screen that can be opened directly: one step back, or a fallback page
 ```
 
 ## Branches
