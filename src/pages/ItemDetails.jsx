@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
 import Avatar from '../components/Avatar.jsx'
 import Badge from '../components/Badge.jsx'
@@ -7,6 +7,7 @@ import Button from '../components/Button.jsx'
 import ItemImage from '../components/ItemImage.jsx'
 import PageFooter from '../components/PageFooter.jsx'
 import ScreenHeader from '../components/ScreenHeader.jsx'
+import useBack from '../useBack.js'
 import useSaved from '../useSaved.js'
 import { getCategory } from '../data/categories.js'
 import { openChat } from '../data/chats.js'
@@ -20,7 +21,8 @@ import './ItemDetails.css'
 export default function ItemDetails() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const location = useLocation()
+  // Back to where the user came from; a shared link has nowhere to go back to
+  const back = useBack('/')
   const { isSaved, toggle } = useSaved()
   const [notice, setNotice] = useState('')
   const [confirming, setConfirming] = useState(false)
@@ -54,9 +56,6 @@ export default function ItemDetails() {
     setNotice(text)
     setTimeout(() => setNotice(''), 2000)
   }
-
-  // Back to where the user came from; a shared link has nowhere to go back to
-  const back = () => (location.key === 'default' ? navigate('/') : navigate(-1))
 
   // "Message" and "Reserve" both lead to the chat with the seller about this item
   const openItemChat = () => navigate(`/chats/${openChat(item.sellerId, [item.id])}`)

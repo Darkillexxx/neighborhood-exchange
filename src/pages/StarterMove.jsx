@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import BottomSheet from '../components/BottomSheet.jsx'
 import Button from '../components/Button.jsx'
 import ChipGroup from '../components/ChipGroup.jsx'
@@ -20,7 +20,6 @@ const euro = (value) => `€${value}`
 /** Starter Pack, step 1 of 3: "Tell us about your move." */
 export default function StarterMove() {
   const navigate = useNavigate()
-  const location = useLocation()
   const [plan, update] = useStarterPlan()
   const [pickingDay, setPickingDay] = useState(false)
   const [tried, setTried] = useState(false)
@@ -37,7 +36,8 @@ export default function StarterMove() {
 
   return (
     <main className="screen sub-screen starter">
-      <ScreenHeader onBack={() => (location.key === 'default' ? navigate('/') : navigate(-1))} right={<span>1 / 3</span>} />
+      {/* A fixed target: step 2 links back here, so one step back in the history would return to step 2 */}
+      <ScreenHeader to="/" right={<span>1 / 3</span>} />
       <ScreenTitle>Tell us about your move.</ScreenTitle>
 
       <TextField
