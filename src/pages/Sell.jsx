@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import ScreenHeader from '../components/ScreenHeader.jsx'
 import SellWhat from '../components/SellWhat.jsx'
 import SellPrice from '../components/SellPrice.jsx'
@@ -42,6 +42,7 @@ export default function Sell() {
 
 function SellFlow({ editId }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const close = useBack('/')
   const [settings] = useSettings()
   const editing = editId ? loadPostedItems().find((item) => item.id === editId) : null
@@ -114,7 +115,9 @@ function SellFlow({ editId }) {
         setNotice(STORAGE_FULL)
         return
       }
-      navigate('/you/listings', { replace: true })
+      // opened from the item page: back to it; from anywhere else the list shows the result
+      if (location.state?.from === 'item') navigate(-1)
+      else navigate('/you/listings', { replace: true })
       return
     }
     const item = createListing(draft)
