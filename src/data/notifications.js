@@ -58,6 +58,11 @@ export function saveReadIds(ids) {
   return writeJson(READ_KEY, ids)
 }
 
+/** Where a row leads. Without a pack there is no pack screen to open, so the pack row starts the matching. */
+export function notificationTarget(n, hasPack) {
+  return n.type === 'pack' && !hasPack ? '/starter-pack/finding' : n.to
+}
+
 /** The read list with one more id, without duplicates. */
 export function withRead(readIds, id) {
   return readIds.includes(id) ? readIds : [...readIds, id]

@@ -7,13 +7,16 @@ import {
   getNotifications,
   groupNotifications,
   loadReadIds,
+  notificationTarget,
   relativeTime,
   saveReadIds,
   withRead,
 } from '../data/notifications.js'
+import useStarterPlan from '../useStarterPlan.js'
 import './Notifications.css'
 
 export default function Notifications() {
+  const [plan] = useStarterPlan()
   const [now] = useState(() => new Date())
   const [notifications] = useState(() => getNotifications(now))
   const [readIds, setReadIds] = useState(loadReadIds)
@@ -50,7 +53,7 @@ export default function Notifications() {
           <ul className="notifications__list">
             {group.items.map((n) => (
               <li key={n.id} className="notification">
-                <Link to={n.to} className="notification__body" onClick={() => markRead(withRead(readIds, n.id))}>
+                <Link to={notificationTarget(n, Boolean(plan.pack))} className="notification__body" onClick={() => markRead(withRead(readIds, n.id))}>
                   <span className="notification__type" style={{ '--type-tint': `var(--${n.tint})` }} aria-hidden="true" />
                   <span className="notification__text">
                     <span className="notification__title">{n.title}</span>
