@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { getNotifications, groupNotifications, relativeTime, withRead } from './notifications.js'
+import { getNotifications, groupNotifications, notificationTarget, relativeTime, withRead } from './notifications.js'
 
 // Sunday 29 Nov 2026, 15:00
 const now = new Date(2026, 10, 29, 15, 0)
@@ -36,6 +36,13 @@ describe('groupNotifications', () => {
 test('getNotifications sorts newest first', () => {
   const list = getNotifications(now)
   expect(list[0].at >= list[1].at).toBe(true)
+})
+
+test('notificationTarget sends the pack row to the matching until a pack exists', () => {
+  const pack = { type: 'pack', to: '/starter-pack/pack' }
+  expect(notificationTarget(pack, false)).toBe('/starter-pack/finding')
+  expect(notificationTarget(pack, true)).toBe('/starter-pack/pack')
+  expect(notificationTarget({ type: 'message', to: '/chats/lena' }, false)).toBe('/chats/lena')
 })
 
 test('withRead adds an id once', () => {

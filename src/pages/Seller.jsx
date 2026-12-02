@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import Avatar from '../components/Avatar.jsx'
 import Button from '../components/Button.jsx'
 import ItemCard from '../components/ItemCard.jsx'
 import PageFooter from '../components/PageFooter.jsx'
 import ScreenHeader from '../components/ScreenHeader.jsx'
+import useBack from '../useBack.js'
 import { openChat } from '../data/chats.js'
 import { sortByDistance } from '../data/items.js'
 import { getAllItems } from '../data/postedItems.js'
@@ -20,7 +21,7 @@ const DOTS = [1, 2, 3, 4, 5]
 export default function Seller() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const location = useLocation()
+  const back = useBack('/')
   const seller = getSeller(id)
   const [following, setFollowing] = useState(loadFollowing)
   const [failed, setFailed] = useState(false)
@@ -48,7 +49,7 @@ export default function Seller() {
   return (
     <main className="screen sub-screen seller">
       <ScreenHeader
-        onBack={() => (location.key === 'default' ? navigate('/') : navigate(-1))}
+        onBack={back}
         right={
           <button type="button" onClick={toggleFollow} aria-pressed={isFollowing}>
             {isFollowing ? 'Following ✓' : 'Follow'}
